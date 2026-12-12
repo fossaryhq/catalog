@@ -168,8 +168,8 @@ upstream:
 update_tracking:
   releases:
     status: update_available
-    checked_at: "2026-11-16T12:50:46.035Z"
-    latest_version: "26.11.0"
+    checked_at: "2026-12-12T19:45:05.757Z"
+    latest_version: "26.12.0"
   critical_vulnerabilities:
     status: findings
     checked_at: "2026-10-09T13:58:51Z"

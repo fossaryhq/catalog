@@ -135,9 +135,9 @@ upstream:
   releases_checked_at: "2026-10-23T15:03:41Z"
 update_tracking:
   releases:
-    status: current
-    checked_at: "2026-11-16T15:52:46Z"
-    latest_version: "v26.09.3"
+    status: update_available
+    checked_at: "2026-12-12T19:45:05.757Z"
+    latest_version: "v26.12"
   critical_vulnerabilities:
     status: unknown
     checked_at: null
