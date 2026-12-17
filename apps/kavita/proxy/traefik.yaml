@@ -1,0 +1,14 @@
+http:
+  routers:
+    kavita:
+      rule: Host(`kavita.example.com`)
+      entryPoints:
+        - websecure
+      service: kavita
+      tls:
+        certResolver: letsencrypt
+  services:
+    kavita:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:5000

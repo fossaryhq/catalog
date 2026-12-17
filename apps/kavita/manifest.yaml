@@ -1,0 +1,195 @@
+schema_version: 6
+publication_status: published
+slug: kavita
+name: Kavita
+tagline: Self-hosted comics, manga, and ebook server
+summary: Kavita is a self-hosted reading server for comics, manga, and ebooks with
+  web readers, libraries, collections, reading lists, OPDS, Kobo Sync, user roles, and
+  optional OIDC. This recipe runs the official image with an SQLite configuration
+  volume, a read-only media mount, a loopback-only port, and backup and restore scripts.
+status: active
+editorial_status: experimental
+links:
+  website: https://www.kavitareader.com/
+  source: https://github.com/Kareadita/Kavita
+  documentation: https://wiki.kavitareader.com/
+  issues: https://github.com/Kareadita/Kavita/issues
+classification:
+  categories:
+  - Media servers
+  tags:
+  - reading
+  - comics
+  - manga
+  - ebooks
+  - library
+  - opds
+  - kobo
+  implementation_languages:
+  - C#
+  - TypeScript
+  alternatives_to: []
+license:
+  spdx: GPL-3.0-only
+  kind: open_source
+  restrictions: []
+  notes: Kavita is GPL-3.0-only; preserve its license and source obligations when redistributing
+    modified binaries. This deployment recipe is MIT. The free self-hosted build includes the
+    reading server, web readers, OPDS, Kobo Sync, roles, collections, lists, and OIDC. Kavita+
+    is an optional paid subscription to an external service for online metadata, scrobbling,
+    recommendations, and reviews; it is not configured here and base features are not locked
+    behind it. Own or obtain permission for the media you host; the server does not supply a
+    catalog. See assets/NOTICE for the logo source and copyright.
+localization:
+  ui_languages:
+  - en
+  - ru
+  docs_languages:
+  - en
+clients:
+  web: true
+  android: false
+  ios: false
+  desktop: false
+auth:
+  oidc: native
+  saml: none
+  two_factor: none
+  proxy_header: false
+requirements:
+  architectures:
+  - amd64
+  - arm64
+  - armv7
+  min_cpu_cores: 1
+  min_ram_mb: 1024
+  recommended_ram_mb: 2048
+  min_disk_gb: 5
+  gpu:
+    required: false
+    supported: false
+  database: sqlite
+  dependencies: []
+operations:
+  install_difficulty: 2
+  installation_levels:
+    home: supported
+    vps: supported
+    reliable: unsupported
+  maintenance_difficulty: 2
+  backup_supported: true
+  restore_tested: true
+  healthcheck: true
+  reverse_proxy_required: false
+  update_complexity: in_place
+recipe:
+  id: kavita-compose
+  version: 1
+  compose_file: compose.yaml
+  env_example: .env.example
+  installation: installation.md
+  troubleshooting: troubleshooting.md
+  supported_docker_compose: '>=2.24.0'
+  application_version: 0.9.2
+  images:
+  - name: jvmilazz0/kavita
+    tag_source: env
+  tested_at: '2026-12-18'
+  tested_architectures:
+    amd64: passed
+    arm64: not_tested
+    armv7: not_tested
+  smoke_test: full
+  check_history:
+  - tested_at: '2026-12-18'
+    application_version: 0.9.2
+    recipe_version: 1
+    tested_architectures:
+      amd64: passed
+      arm64: not_tested
+      armv7: not_tested
+    smoke_test: full
+    restore_tested: true
+  license: MIT
+  smoke_test_limitations:
+  - Full health, first-administrator setup, rejection of a second public registration, library
+    creation and scan of one CBZ, backup archive permissions, volume removal, and restore passed
+    on amd64; arm64 and armv7 were not tested.
+  - OIDC, Kavita+ paid features, Kobo Sync, OPDS, browser readers, reverse proxies, and media
+    formats other than a minimal CBZ were not exercised by the smoke test.
+security:
+  public_exposure: supported
+  default_bind: localhost
+  privileged: false
+  host_network: false
+  docker_socket: false
+  known_risks:
+  - There is no default account. The first person who reaches the registration page before an
+    administrator exists becomes the administrator; keep the port on loopback or use an SSH
+    tunnel for setup and close access before exposing a proxy. After that, public signup is
+    closed and accounts are created by invitations or OIDC.
+  - The official image runs as root, writes first-run files under /kavita, and reads media with
+    root permissions. The recipe sets no-new-privileges and mounts the library read-only, but
+    the container is not rootless; do not mount host directories writable unless you accept that
+    Kavita can modify them, and review which media folders it can read.
+  - /kavita/config holds the SQLite database with accounts, password hashes, reading progress,
+    and settings, plus covers and appsettings.json with the JWT TokenKey that signs sessions.
+    Backups are not encrypted; restrict access to the volume and encrypt off-server copies.
+  - Kavita sends anonymized usage statistics to stats.kavitareader.com after 24 hours unless an
+    administrator disables Send Data in Admin Dashboard -> General. Kavita+ is an optional paid
+    external subscription that is not configured here; enabling metadata matching, scrobbling,
+    theme downloads, or update checks makes the server contact external services.
+  - OIDC is native but not configured in this recipe; there is no SAML and no native two-factor
+    authentication. The proxy examples terminate HTTPS but do not authenticate users. Upload
+    and serve only media you trust, and keep the loopback port off the public internet.
+  assessment:
+    status: warnings
+    assessed_at: '2026-12-18'
+upstream:
+  release_source: github
+  repository: Kareadita/Kavita
+  last_release_at: '2026-12-17'
+  last_checked_at: '2026-12-17T21:40:08Z'
+  stars: 12326
+  stars_checked_at: '2026-12-17T21:40:08Z'
+  releases_last_year: 7
+  releases_checked_at: '2026-12-17T21:40:08Z'
+update_tracking:
+  releases:
+    status: current
+    checked_at: '2026-12-17T21:40:08Z'
+    latest_version: '0.9.2'
+  critical_vulnerabilities:
+    status: unknown
+    checked_at: null
+    critical_count: null
+    scanner: null
+    ids: []
+  breaking_updates:
+    status: unknown
+    checked_at: null
+  compose_changes:
+    status: not_tracked
+    checked_at: null
+  outdated_images:
+    status: unknown
+    checked_at: null
+    images: []
+update_policy:
+  # Docker Hub publishes release v0.9.2 only as 0.9.2.0, which does not equal
+  # recipe.application_version (0.9.2) required by the image tag check.
+  images: []
+  compose: null
+content:
+  description: description.md
+  logo: assets/logo.svg
+  screenshots:
+  - file: assets/dashboard.webp
+    alt: Kavita home dashboard in dark mode with continue-reading and recently added series
+  - file: assets/library.webp
+    alt: Kavita comics library in dark mode showing a grid of series covers
+  - file: assets/series.webp
+    alt: Kavita series detail page in dark mode with cover, metadata, summary, and issue list
+  - file: assets/reader.webp
+    alt: Kavita comic reader in dark mode showing an illustrated page
+  updated_at: '2026-12-18'
