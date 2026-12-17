@@ -94,14 +94,14 @@ recipe:
   images:
   - name: jvmilazz0/kavita
     tag_source: env
-  tested_at: '2026-12-18'
+  tested_at: '2026-12-17'
   tested_architectures:
     amd64: passed
     arm64: not_tested
     armv7: not_tested
   smoke_test: full
   check_history:
-  - tested_at: '2026-12-18'
+  - tested_at: '2026-12-17'
     application_version: 0.9.2
     recipe_version: 1
     tested_architectures:
@@ -144,7 +144,7 @@ security:
     and serve only media you trust, and keep the loopback port off the public internet.
   assessment:
     status: warnings
-    assessed_at: '2026-12-18'
+    assessed_at: '2026-12-17'
 upstream:
   release_source: github
   repository: Kareadita/Kavita
@@ -192,4 +192,4 @@ content:
     alt: Kavita series detail page in dark mode with cover, metadata, summary, and issue list
   - file: assets/reader.webp
     alt: Kavita comic reader in dark mode showing an illustrated page
-  updated_at: '2026-12-18'
+  updated_at: '2026-12-17'
