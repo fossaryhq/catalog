@@ -1,0 +1,34 @@
+name: wakapi
+
+services:
+  wakapi:
+    image: ghcr.io/muety/wakapi:${WAKAPI_VERSION:-2.19.1}
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${WAKAPI_PORT:-3000}:3000"
+    environment:
+      WAKAPI_DB_TYPE: sqlite3
+      WAKAPI_DB_NAME: /data/wakapi.db
+      WAKAPI_PASSWORD_SALT: ${WAKAPI_PASSWORD_SALT:?Set WAKAPI_PASSWORD_SALT}
+      WAKAPI_COOKIE_KEY: ${WAKAPI_COOKIE_KEY:?Set WAKAPI_COOKIE_KEY}
+      WAKAPI_PUBLIC_URL: ${WAKAPI_PUBLIC_URL:-http://localhost:3000}
+      WAKAPI_ALLOW_SIGNUP: ${WAKAPI_ALLOW_SIGNUP:-false}
+      WAKAPI_INSECURE_COOKIES: ${WAKAPI_INSECURE_COOKIES:-true}
+      WAKAPI_LEADERBOARD_ENABLED: ${WAKAPI_LEADERBOARD_ENABLED:-false}
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      - wakapi-data:/data
+    healthcheck:
+      test: ["CMD", "/app/healthcheck"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+
+volumes:
+  wakapi-data:
+    name: ${WAKAPI_DATA_VOLUME:-wakapi-data}
