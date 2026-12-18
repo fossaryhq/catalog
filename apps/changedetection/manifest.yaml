@@ -65,7 +65,7 @@ operations:
     reliable: unsupported
   maintenance_difficulty: 2
   backup_supported: true
-  restore_tested: false
+  restore_tested: true
   healthcheck: true
   reverse_proxy_required: false
   update_complexity: in_place
@@ -83,13 +83,24 @@ recipe:
     tag_source: env
   tested_at: '2026-12-18'
   tested_architectures:
-    amd64: not_tested
+    amd64: passed
     arm64: not_tested
     armv7: not_tested
-  smoke_test: not_tested
+  smoke_test: full
   license: MIT
   smoke_test_limitations:
-  - Docker smoke and restore checks are pending.
+  - GitHub Actions checked startup, HTTP access, backup and restore on amd64. Neither
+    ARM architecture was tested.
+  check_history:
+  - tested_at: '2026-12-18'
+    application_version: 0.71.4
+    recipe_version: 1
+    tested_architectures:
+      amd64: passed
+      arm64: not_tested
+      armv7: not_tested
+    smoke_test: full
+    restore_tested: true
 security:
   public_exposure: supported
   default_bind: localhost
