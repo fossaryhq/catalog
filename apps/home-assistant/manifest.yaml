@@ -211,10 +211,4 @@ content:
   screenshots:
     - file: assets/dashboard.webp
       alt: Home Assistant dashboard with rooms, light switches, a thermostat, and a temperature chart in dark theme
-    - file: assets/automation.webp
-      alt: Automation editor with a sunset trigger, a condition, and two light-on actions in light theme
-    - file: assets/history.webp
-      alt: State history with temperature charts for two rooms and outdoors plus living room humidity in light theme
-    - file: assets/areas.webp
-      alt: List of rooms in the home with the number of entities assigned to each in dark theme
   updated_at: "2026-10-25"

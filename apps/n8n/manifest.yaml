@@ -203,10 +203,4 @@ content:
   screenshots:
     - file: assets/canvas.webp
       alt: n8n canvas with a workflow of several connected nodes in dark theme
-    - file: assets/executions.webp
-      alt: Execution history with the status, duration, and mode of every run in light theme
-    - file: assets/credentials.webp
-      alt: List of stored credentials for external services in dark theme
-    - file: assets/node-editor.webp
-      alt: Code node panel with the transformation script and a preview of input and output data in light theme
   updated_at: "2026-10-09"

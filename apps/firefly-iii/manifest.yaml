@@ -182,10 +182,6 @@ content:
   screenshots:
   - file: assets/dashboard.webp
     alt: Firefly III dashboard with household accounts, income and expense charts in light theme
-  - file: assets/transactions.webp
-    alt: Recorded household expenses with categories, accounts and amounts in dark theme
-  - file: assets/budgets.webp
-    alt: Monthly household budgets with spending and available amounts in light theme
   updated_at: '2026-10-29'
 
 # The official tag is version-6.7.9, which the current update checker cannot resolve

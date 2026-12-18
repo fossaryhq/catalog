@@ -177,9 +177,5 @@ content:
   logo: assets/logo.svg
   screenshots:
   - file: assets/library.webp
-    alt: Audiobookshelf native library with original narrated samples and locally drawn covers
-  - file: assets/book.webp
-    alt: Audiobookshelf native audiobook details with listening progress and audio player
-  - file: assets/collection.webp
-    alt: Audiobookshelf native collection of original narrated samples
+    alt: Audiobookshelf library in dark mode showing real public-domain audiobooks with their historical book covers
   updated_at: '2026-10-25'

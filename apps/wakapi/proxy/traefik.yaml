@@ -1,0 +1,14 @@
+http:
+  routers:
+    wakapi:
+      rule: Host(`wakapi.example.com`)
+      entryPoints:
+        - websecure
+      service: wakapi
+      tls:
+        certResolver: letsencrypt
+  services:
+    wakapi:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:3000

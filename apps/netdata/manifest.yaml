@@ -169,8 +169,8 @@ upstream:
 update_tracking:
   releases:
     status: update_available
-    checked_at: "2026-12-17T11:00:19.802Z"
-    latest_version: "2.13.0"
+    checked_at: "2026-12-18T10:37:09.313Z"
+    latest_version: "2.13.1"
   critical_vulnerabilities:
     status: findings
     checked_at: '2026-10-30T17:41:32Z'
@@ -204,9 +204,4 @@ content:
   - file: assets/overview.webp
     alt: Netdata native metric overview with real host CPU, memory, disk and network measurements in dark
       mode
-  - file: assets/nodes.webp
-    alt: Netdata local node table showing the monitored host and real resource measurements in its default
-      dark theme
-  - file: assets/alerts.webp
-    alt: Netdata native table of configured running alert rules for the monitored host in dark mode
   updated_at: '2026-10-30'

@@ -1,0 +1,183 @@
+schema_version: 6
+publication_status: published
+slug: wakapi
+name: Wakapi
+tagline: Self-hosted coding statistics for WakaTime clients
+summary: Wakapi is a self-hosted, WakaTime-compatible backend that turns editor heartbeats
+  into coding statistics by project, language, editor, machine, branch, and file. This recipe
+  runs the official image with SQLite, a loopback-only port, closed registration after the
+  first account, no public leaderboard, and backup and restore scripts.
+status: active
+editorial_status: experimental
+links:
+  website: https://wakapi.dev/
+  source: https://github.com/muety/wakapi
+  documentation: https://github.com/muety/wakapi/blob/2.19.1/README.md
+  issues: https://github.com/muety/wakapi/issues
+classification:
+  categories:
+  - Development
+  tags:
+  - coding-statistics
+  - time-tracking
+  - wakatime
+  - developer-tools
+  implementation_languages:
+  - Go
+  alternatives_to:
+  - WakaTime
+license:
+  spdx: MIT
+  kind: open_source
+  restrictions: []
+  notes: Wakapi and this recipe are MIT licensed. The self-hosted build includes all application
+    features; the hosted wakapi.dev service and its dormant Stripe subscription code are not used.
+    See assets/NOTICE for the logo source and copyright.
+localization:
+  ui_languages:
+  - en
+  docs_languages:
+  - en
+clients:
+  web: true
+  android: false
+  ios: false
+  desktop: false
+auth:
+  oidc: native
+  saml: none
+  two_factor: none
+  proxy_header: true
+requirements:
+  architectures:
+  - amd64
+  - arm64
+  - armv7
+  min_cpu_cores: 1
+  min_ram_mb: 256
+  recommended_ram_mb: 512
+  min_disk_gb: 2
+  gpu:
+    required: false
+    supported: false
+  database: sqlite
+  dependencies: []
+operations:
+  install_difficulty: 2
+  installation_levels:
+    home: supported
+    vps: supported
+    reliable: unsupported
+  maintenance_difficulty: 2
+  backup_supported: true
+  restore_tested: true
+  healthcheck: true
+  reverse_proxy_required: false
+  update_complexity: in_place
+recipe:
+  id: wakapi-compose
+  version: 1
+  compose_file: compose.yaml
+  env_example: .env.example
+  installation: installation.md
+  troubleshooting: troubleshooting.md
+  supported_docker_compose: '>=2.24.0'
+  application_version: 2.19.1
+  images:
+  - name: ghcr.io/muety/wakapi
+    tag_source: env
+  - name: alpine
+    tag_source: pinned
+  tested_at: '2026-12-17'
+  tested_architectures:
+    amd64: passed
+    arm64: not_tested
+    armv7: not_tested
+  smoke_test: full
+  check_history:
+  - tested_at: '2026-12-17'
+    application_version: 2.19.1
+    recipe_version: 1
+    tested_architectures:
+      amd64: passed
+      arm64: not_tested
+      armv7: not_tested
+    smoke_test: full
+    restore_tested: true
+  license: MIT
+  smoke_test_limitations:
+  - Full health, first-account setup, closed registration, API-key heartbeat ingestion, summary
+    query, backup archive permissions, volume removal, and restore passed on amd64; arm64 and
+    armv7 were not tested.
+  - OIDC, trusted-header authentication, passkey login, SMTP email, HTTPS reverse proxies,
+    imports, and Prometheus metrics were not exercised.
+security:
+  public_exposure: supported
+  default_bind: localhost
+  privileged: false
+  host_network: false
+  docker_socket: false
+  known_risks:
+  - The first account is created while registration is enabled. Keep WAKAPI_ALLOW_SIGNUP=true
+    only for the short setup window through loopback or an SSH tunnel, then disable it before
+    exposing the proxy; while enabled, anyone who reaches the server can register.
+  - WAKAPI_PASSWORD_SALT is the pepper for stored passwords and WAKAPI_COOKIE_KEY signs session
+    cookies. Keep both secret and in the backup configuration; changing the salt breaks existing
+    local logins even though API keys keep working.
+  - The SQLite database and backups hold accounts, API keys, project and file names, and coding
+    history. They are not end-to-end encrypted; encrypt off-server backups and restrict access
+    to the host and volume.
+  - Registration with an email address performs a DNS MX lookup for that domain, and enabling
+    SMTP, OIDC, WakaTime import or relay, or Prometheus metrics makes the server contact external
+    systems. These features are off or unconfigured in this recipe.
+  - OIDC, trusted-header authentication (Remote-User), passkey login, and optional SMTP reports
+    exist upstream but are not configured here; trusted-header mode must only be enabled behind
+    a proxy that strips the header from client requests, and the recipe has no native two-factor
+    authentication.
+  assessment:
+    status: warnings
+    assessed_at: '2026-12-17'
+upstream:
+  release_source: github
+  repository: muety/wakapi
+  last_release_at: '2026-12-13'
+  last_checked_at: '2026-12-17T17:46:33Z'
+  stars: 4491
+  stars_checked_at: '2026-12-17T17:46:33Z'
+  releases_last_year: 12
+  releases_checked_at: '2026-12-17T17:46:33Z'
+update_tracking:
+  releases:
+    status: current
+    checked_at: '2026-12-17T17:46:33Z'
+    latest_version: '2.19.1'
+  critical_vulnerabilities:
+    status: unknown
+    checked_at: null
+    critical_count: null
+    scanner: null
+    ids: []
+  breaking_updates:
+    status: unknown
+    checked_at: null
+  compose_changes:
+    status: not_tracked
+    checked_at: null
+  outdated_images:
+    status: unknown
+    checked_at: null
+    images: []
+update_policy:
+  images:
+  - image: ghcr.io/muety/wakapi
+    provider: ghcr
+    repository: muety/wakapi
+  compose: null
+content:
+  description: description.md
+  logo: assets/logo.svg
+  screenshots:
+  - file: assets/summary.webp
+    alt: Wakapi seven-day summary in dark mode with project, language, editor, and operating-system
+      charts
+  updated_at: '2026-12-17'

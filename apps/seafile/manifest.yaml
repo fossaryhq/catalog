@@ -216,12 +216,4 @@ content:
   screenshots:
     - file: assets/libraries.webp
       alt: The list of libraries with the size and last change of each, and the sections for libraries shared with this account and with everyone
-    - file: assets/files.webp
-      alt: Inside a library, with two folders and two PDF documents, the folder tree beside them and the trash, history and settings of the library
-    - file: assets/photos.webp
-      alt: A library of photographs listed with thumbnails, file sizes and the time each was last changed
-    - file: assets/file.webp
-      alt: One photograph open in the built-in viewer, with the zoom, download, sharing and comment controls above it
-    - file: assets/admin.webp
-      alt: System administration showing the edition and version, the number of libraries and files, storage used, devices and accounts
   updated_at: "2026-10-09"

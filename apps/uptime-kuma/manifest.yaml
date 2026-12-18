@@ -214,10 +214,4 @@ content:
   screenshots:
     - file: assets/dashboard.webp
       alt: Uptime Kuma dashboard showing monitor groups and a response chart in dark theme
-    - file: assets/monitor.webp
-      alt: A single monitor with its heartbeat history and response time chart in light theme
-    - file: assets/add-monitor.webp
-      alt: The add-monitor form with check type, interval, and HTTP options
-    - file: assets/status-page.webp
-      alt: A public status page listing services and their current availability
   updated_at: "2026-10-25"

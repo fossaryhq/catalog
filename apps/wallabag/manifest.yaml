@@ -180,8 +180,4 @@ content:
   screenshots:
   - file: assets/library.webp
     alt: Wallabag unread library with saved articles, reading times, and tags in light mode
-  - file: assets/article.webp
-    alt: A saved article opened in the Wallabag reader in dark mode
-  - file: assets/tags.webp
-    alt: Wallabag tag management with reading-library tags and article counts
   updated_at: '2026-10-29'

@@ -210,12 +210,4 @@ content:
   screenshots:
     - file: assets/dashboard.webp
       alt: The dashboard with saved views, recently added documents, and archive statistics
-    - file: assets/documents.webp
-      alt: The document list as cards with tags, document type, date, and archive serial number
-    - file: assets/document.webp
-      alt: An open document with correspondent, type, tags, and archive serial number beside the page preview in dark theme
-    - file: assets/content.webp
-      alt: The recognized text of a scanned notice beside the image of the page it was read from
-    - file: assets/tags.webp
-      alt: Tag management with matching mode, document counts, and colours in dark theme
   updated_at: "2026-10-25"

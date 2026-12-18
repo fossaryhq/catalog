@@ -179,9 +179,5 @@ content:
   logo: assets/logo.svg
   screenshots:
     - file: assets/recipes.webp
-      alt: Mealie recipe collection with dishes, preparation times, and meal categories
-    - file: assets/recipe.webp
-      alt: Mealie recipe page with ingredients, cooking directions, and preparation time
-    - file: assets/shopping-list.webp
-      alt: Mealie household shopping list grouped by ingredient
+      alt: Mealie recipe collection with real CC0 food photographs
   updated_at: '2026-10-25'

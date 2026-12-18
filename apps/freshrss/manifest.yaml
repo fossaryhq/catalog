@@ -212,12 +212,4 @@ content:
   screenshots:
     - file: assets/stream.webp
       alt: The main stream with categories, unread counters, and starred articles
-    - file: assets/article.webp
-      alt: An article opened in the reading pane with its feed, author, and date in dark theme
-    - file: assets/subscriptions.webp
-      alt: Subscription management with feeds grouped into categories
-    - file: assets/feed-settings.webp
-      alt: Per-feed settings with the feed URL, its category, and the last update times
-    - file: assets/statistics.webp
-      alt: Main statistics with read, unread, and favourite counts and the busiest feeds in dark theme
   updated_at: "2026-10-25"

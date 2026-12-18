@@ -169,8 +169,4 @@ content:
   screenshots:
   - file: assets/notifications.webp
     alt: ntfy inbox showing realistic household notifications across three subscribed topics
-  - file: assets/topic.webp
-    alt: ntfy backup topic with recovery messages and a sample attachment in dark mode
-  - file: assets/account.webp
-    alt: ntfy regular account with separately named automation access tokens
   updated_at: '2026-10-25'

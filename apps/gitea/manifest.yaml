@@ -167,8 +167,8 @@ upstream:
 update_tracking:
   releases:
     status: update_available
-    checked_at: "2026-11-16T12:50:46.035Z"
-    latest_version: "28.4.0"
+    checked_at: "2026-12-18T10:37:09.313Z"
+    latest_version: "28.5.0"
   critical_vulnerabilities:
     status: findings
     checked_at: "2026-10-25T15:21:03.910Z"
@@ -198,12 +198,4 @@ content:
   screenshots:
     - file: assets/dashboard.webp
       alt: Signed-in dashboard with the contribution calendar, a feed of recent pushes, issues and a release, and the repository list beside it
-    - file: assets/repository.webp
-      alt: Repository page in dark theme with the file list and each file's last commit, the description panel, the licence, the latest release and the language breakdown
-    - file: assets/issues.webp
-      alt: Issue list with five open issues and one closed, each with its colour-coded label, milestone and author
-    - file: assets/pull-request.webp
-      alt: Pull request in dark theme showing eight added lines of an alert rule highlighted in the diff, with the review controls above it
-    - file: assets/commits.webp
-      alt: Commit history of the main branch with the author, short hash, message, release tag and date of each commit
   updated_at: "2026-10-25"

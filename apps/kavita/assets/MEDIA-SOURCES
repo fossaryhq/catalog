@@ -1,0 +1,59 @@
+Screenshots use real public-domain books from Project Gutenberg and real cover
+scans from Wikimedia Commons. Sources and rights checked separately for text,
+edition, cover and illustrations; no synthetic covers or generated pages are
+used. The Project Gutenberg header/license is kept in each EPUB text.
+
+1. Alice's Adventures in Wonderland — Lewis Carroll (d. 1898)
+   Text: Project Gutenberg eBook #11, https://www.gutenberg.org/ebooks/11
+     (released 2008-06-27; Arthur DiBianca and David Widger).
+   Edition: 1865 Macmillan edition cover.
+   Cover: Wikimedia Commons, File:Alice's Adventures in Wonderland cover (1865).jpg
+     https://commons.wikimedia.org/wiki/File:Alice%27s_Adventures_in_Wonderland_cover_(1865).jpg
+     License: Public domain (Commons PD-old-100-1923; published 1865; Carroll d. 1898).
+     Cover artwork/gilt illustration: part of the 1865 binding, public domain.
+   Interior illustrations: none packaged in the capture EPUB.
+
+2. Pride and Prejudice — Jane Austen (d. 1817)
+   Text: Project Gutenberg eBook #1342, https://www.gutenberg.org/ebooks/1342
+     (released 1998-06-01; Chuck Greif and the Online Distributed Proofreading Team).
+   Edition: 1894 George Allen "peacock" edition binding.
+   Cover: Wikimedia Commons, File:AUSTEN(1894) Pride and prejudice (15811958311).jpg
+     https://commons.wikimedia.org/wiki/File:AUSTEN(1894)_Pride_and_prejudice_(15811958311).jpg
+     Photo/scan: National Library of New Zealand on The Commons, CC BY 2.0
+     https://creativecommons.org/licenses/by/2.0/ — attribution required and kept here.
+     Underlying 1894 edition/cover: public domain (PD-NZ); Hugh Thomson (illustrator,
+     d. 1920), public domain.
+   Interior illustrations: none packaged in the capture EPUB.
+
+3. The Adventures of Sherlock Holmes — Arthur Conan Doyle (d. 1930)
+   Text: Project Gutenberg eBook #1661, https://www.gutenberg.org/ebooks/1661
+     (released 1999-03-01; anonymous volunteer and Jose Menendez).
+   Edition: first edition, 1892.
+   Cover: Wikimedia Commons, File:Adventures of sherlock holmes.jpg
+     https://commons.wikimedia.org/wiki/File:Adventures_of_sherlock_holmes.jpg
+     License: Public domain (Commons PD-US; published 1892, pre-1929).
+     Cover design: anonymous publisher binding, public domain.
+   Interior illustrations: none packaged in the capture EPUB.
+
+4. The Wonderful Wizard of Oz — L. Frank Baum (d. 1919)
+   Text: Project Gutenberg eBook #55, https://www.gutenberg.org/ebooks/55
+     (released 1993-02-01).
+   Edition: first edition, 1900.
+   Cover: Wikimedia Commons, File:The Wonderful Wizard of Oz first edition cover.jpg
+     https://commons.wikimedia.org/wiki/File:The_Wonderful_Wizard_of_Oz_first_edition_cover.jpg
+     License: Public domain (Commons PD-old-70-expired; W. W. Denslow d. 1915).
+     Cover illustration by W. W. Denslow checked separately from Baum's text.
+   Interior illustrations: none packaged in the capture EPUB.
+
+5. The Time Machine — H. G. Wells (d. 1946)
+   Text: Project Gutenberg eBook #35, https://www.gutenberg.org/ebooks/35
+     (released 2004-10-02).
+   Edition: first edition, William Heinemann, 1895.
+   Cover: Wikimedia Commons, File:The Time Machine (Heinemann text) - front cover.jpg
+     https://commons.wikimedia.org/wiki/File:The_Time_Machine_(Heinemann_text)_-_front_cover.jpg
+     License: Public domain (Commons PD-US-expired; Wells d. 1946, public domain
+     in Russia after the 70+4 year term).
+   Interior illustrations: none packaged in the capture EPUB.
+
+Screenshot watermark: Fossary three-bar mark and wordmark, drawn by the capture
+pipeline from the site's existing branding.

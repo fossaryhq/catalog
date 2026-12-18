@@ -173,8 +173,8 @@ upstream:
 update_tracking:
   releases:
     status: update_available
-    checked_at: "2026-12-17T11:00:19.802Z"
-    latest_version: "3.6.1"
+    checked_at: "2026-12-18T10:37:09.313Z"
+    latest_version: "3.6.2"
   critical_vulnerabilities:
     status: findings
     checked_at: "2026-10-25T15:21:03.910Z"
@@ -210,12 +210,4 @@ content:
   screenshots:
     - file: assets/tools.webp
       alt: Workspace with three PDF documents shown as page previews, the file list beside them and the tool panel with merge, compare, compress, convert and OCR on the right
-    - file: assets/viewer.webp
-      alt: One document open in the built-in viewer with the page navigation, zoom and annotation controls around it
-    - file: assets/merge.webp
-      alt: The merge tool with three files selected, the order they will be joined in, and the options for signatures and a table of contents
-    - file: assets/compress.webp
-      alt: The compress tool with the quality method chosen, a quality slider and the options for greyscale, fast web viewing and line art
-    - file: assets/convert.webp
-      alt: The convert tool with the source and target formats to choose between, applied to the documents in the workspace
   updated_at: "2026-10-25"

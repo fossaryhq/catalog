@@ -210,10 +210,4 @@ content:
   screenshots:
     - file: assets/dashboard.webp
       alt: AdGuard Home dashboard with a query summary, the share of blocked ads, and the list of active devices in dark theme
-    - file: assets/query-log.webp
-      alt: Query log listing domains, clients, and the blocking reason in light theme
-    - file: assets/filters.webp
-      alt: Connected blocklists with rule counts and update timestamps in dark theme
-    - file: assets/dns-settings.webp
-      alt: DNS settings with upstream server fields and the upstream mode selector in light theme
   updated_at: "2026-08-31"
