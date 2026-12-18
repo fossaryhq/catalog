@@ -6,6 +6,15 @@ This recipe runs the pinned Forgejo 16.0.5 rootless image with PostgreSQL 17.
 The web UI and built-in SSH server bind to localhost, and open registration is
 disabled. Forgejo Actions and a runner are intentionally out of scope.
 
+### Verify your first repository
+
+Create a private repository after finishing the first-run setup, then push and
+clone it over the transport you plan to use. For LAN or remote access, follow
+the installation guide's proxy steps and check the advertised clone URL from
+a second machine. This Compose recipe excludes Actions runners. Plan and test
+your own restore before migrating repositories: restore is not verified for
+the current recipe.
+
 <!-- coverage:security-assessment -->
 
 ### Security and exposure

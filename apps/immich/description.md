@@ -18,6 +18,15 @@ monitoring.
 > Immich is under active development and still ships breaking changes regularly.
 > Read the release notes and take a backup before every update.
 
+### Check mobile backup before moving your photo library
+
+After starting the Docker Compose recipe, create your administrator account in
+the web interface. Connect the Immich phone app, enable backup for one small
+album, and confirm the original and a video both open from the web timeline.
+Check the server's CPU and memory requirements before enabling machine learning.
+Plan backups for both the photo files and PostgreSQL: the database holds
+accounts, albums, and library metadata.
+
 <!-- coverage:security-assessment -->
 
 ### Security assessment
