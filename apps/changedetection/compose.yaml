@@ -1,0 +1,26 @@
+name: changedetection
+
+services:
+  changedetection:
+    image: dgtlmoon/changedetection.io:${CHANGEDETECTION_VERSION:-0.71.4}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${CHANGEDETECTION_PORT:-5000}:5000"
+    environment:
+      TZ: ${TZ:-UTC}
+      DISABLE_VERSION_CHECK: "true"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/', timeout=4)"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+    volumes:
+      - changedetection-data:/datastore
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+
+volumes:
+  changedetection-data:
+    name: ${CHANGEDETECTION_DATA_VOLUME:-changedetection-data}

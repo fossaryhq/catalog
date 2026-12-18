@@ -1,0 +1,14 @@
+http:
+  routers:
+    changedetection:
+      rule: Host(`watch.example.com`)
+      entryPoints:
+        - websecure
+      service: changedetection
+      tls:
+        certResolver: letsencrypt
+  services:
+    changedetection:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:5000
