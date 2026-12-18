@@ -221,12 +221,4 @@ content:
   screenshots:
     - file: assets/unread.webp
       alt: Unread list with articles from the Debian, Rust, and Fedora feeds, each showing its category, source, and reading time in light theme
-    - file: assets/entry.webp
-      alt: An article opened in the reader with the full text from the feed, its author and source, the original link, and the unstar, share, and download actions in dark theme
-    - file: assets/feeds.webp
-      alt: Subscription list with each feed's category, unread count, host, and the time of the last and next check
-    - file: assets/categories.webp
-      alt: Categories screen with three categories, their unread counts, and how many feeds each holds in dark theme
-    - file: assets/settings.webp
-      alt: Settings page with the account credentials, reading speed, the rule for marking entries read, and the interface language
   updated_at: "2026-10-25"

@@ -204,13 +204,5 @@ content:
   logo: assets/logo.svg
   screenshots:
     - file: assets/albums.webp
-      alt: Navidrome album grid with artwork and artists in dark theme
-    - file: assets/album.webp
-      alt: Album page with the track list, durations, and a play button in light theme
-    - file: assets/player.webp
-      alt: Player with the current track, artwork, and the play queue
-    - file: assets/songs.webp
-      alt: Song list with artist, album, duration, and rating columns
-    - file: assets/artists.webp
-      alt: Artist list with album counts, track counts, and library size
+      alt: Navidrome album grid in dark mode showing openly licensed albums with real cover art
   updated_at: "2026-10-09"

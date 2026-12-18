@@ -10,10 +10,10 @@ Every application needs:
 
 - a clear short and long description in English and in every supported locale;
 - what it is for, who it suits, and the cloud services it replaces;
-- a local `.svg` logo (square viewBox, mark only, no editor leftovers) and three
-  to five local `.webp` screenshots from different screens and, where the
-  application has more than one, in different themes, each with a translated
-  `alt`;
+- a local `.svg` logo (square viewBox, mark only, no editor leftovers) and at
+  least one (up to five) shared English-UI `.webp` screenshots from the real
+  running application with real, publishable data, each with a translated
+  `alt`; the same files are shown in both locales;
 - the languages the application is implemented in, spelled as GitHub Linguist does;
 - the application licence, its kind, its restrictions, and a separate recipe licence;
 - minimum CPU, RAM, and disk, recommended RAM, GPU, the datastore the recipe
@@ -139,7 +139,6 @@ description.md            English
 installation.md           English
 troubleshooting.md        English
 i18n/<locale>.yaml        translated editorial fields
-i18n/<locale>/assets/<screenshot>.webp   # optional, overrides the source capture
 i18n/<locale>/description.md
 i18n/<locale>/installation.md
 i18n/<locale>/troubleshooting.md
@@ -148,7 +147,7 @@ proxy/Caddyfile
 proxy/nginx.conf
 proxy/traefik.yaml
 assets/<logo>.svg
-assets/<screenshot>.webp  # three to five, each declared in the manifest
+assets/<screenshot>.webp  # one to five shared EN frames, each declared in the manifest
 ```
 
 The integration validator defines the set of required locales and asks for
@@ -192,18 +191,13 @@ identifiers, SPDX expressions, image names, and brands are not translated.
 A missing translation is a build error. Falling back to English under a
 translated URL does not count as localization.
 
-Screenshots are localized too. A screen is declared once in
-`content.screenshots`, and each locale supplies its own capture under the same
-file name: `i18n/<locale>/assets/<name>.webp` when the locale has one, and
-`assets/<name>.webp` otherwise. A screen captured in neither is dropped for that
-locale, and a page left with none renders the gallery's empty state — a reader
-is better served by "no screenshots yet" than by an interface in a language they
-do not read.
-
-So a declared screenshot does not have to exist at the source path, but it must
-exist somewhere: a declaration no locale supplies is rejected, and so is an
-override whose file name matches no declaration. `catalogctl report` lists the
-locales still short of the full set.
+Screenshots are shared by every locale. A screen is declared once in
+`content.screenshots` and exists once under `assets/<name>.webp`; both EN and RU
+pages show the same strong English-UI frame, while `alt` stays translated in
+`i18n/<locale>.yaml`. Localized screenshot overrides under
+`i18n/<locale>/assets/` are no longer supported: a declared screenshot missing
+from `assets/` is rejected, and a page with none renders the gallery's empty
+state. `catalogctl report` lists applications short of their declared set.
 
 ## SEO
 
@@ -293,12 +287,12 @@ keeps the page out of every public route, counter, sitemap, search index, and
 downloadable bundle while it is still being worked on; it validates exactly like
 a published page, so promoting one is a single field change.
 
-Screenshots are the one part of the contract that is relaxed for the MVP. A
-published page may ship none: capturing a set means running the application by
-hand with realistic content, and that queue was holding finished recipes back.
-The page says plainly that screenshots are missing, `catalogctl report` lists who
-is short of a full set, and the three-shot minimum returns before the public
-launch; this is a temporary publication exception, not a rule that was dropped.
+A published page needs at least one strong shared English-UI screenshot from
+the real running application with real, publishable data (owner rule,
+2026-12-18); up to five related shared views remain allowed. The page says
+plainly when screenshots are missing and `catalogctl report` lists applications
+short of their declared set. Never replace a missing frame with a generated
+cover, demo shelf or DOM/CSS substitution.
 
 Before publication an application must pass the public checks:
 

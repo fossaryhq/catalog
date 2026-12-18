@@ -168,8 +168,4 @@ content:
   screenshots:
   - file: assets/timeline.webp
     alt: Memos timeline with household notes, Markdown checklists, and nested tags
-  - file: assets/note.webp
-    alt: Memos recovery checklist with a linked attachment and comment in dark mode
-  - file: assets/attachments.webp
-    alt: Memos attachment library with household reference files
   updated_at: '2026-10-25'

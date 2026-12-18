@@ -186,8 +186,4 @@ content:
   screenshots:
   - file: assets/library.webp
     alt: Karakeep library with saved references, reading notes, and tags in light mode
-  - file: assets/list.webp
-    alt: A Karakeep reading list with curated bookmarks and notes in dark mode
-  - file: assets/note.webp
-    alt: A saved Karakeep recovery note with its Markdown checklist and tags
   updated_at: '2026-10-29'

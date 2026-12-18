@@ -197,8 +197,4 @@ content:
   screenshots:
   - file: assets/collection.webp
     alt: Tandoor household recipe collection with food photographs and preparation times in light theme
-  - file: assets/recipe.webp
-    alt: A populated Tandoor recipe with ingredients and cooking instructions in dark theme
-  - file: assets/meal-plan.webp
-    alt: Tandoor meal calendar with three weeks of lunches and dinners in light theme
   updated_at: '2026-10-30'

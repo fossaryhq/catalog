@@ -198,8 +198,4 @@ content:
   screenshots:
     - file: assets/dashboard.webp
       alt: Pi-hole dashboard with DNS query and blocking totals plus recent activity charts
-    - file: assets/query-log.webp
-      alt: Pi-hole query log listing client requests, domains, and blocked or allowed status
-    - file: assets/settings.webp
-      alt: Pi-hole DNS settings showing selectable upstream resolver providers
   updated_at: "2026-10-25"

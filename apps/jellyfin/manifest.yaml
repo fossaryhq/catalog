@@ -199,12 +199,4 @@ content:
   screenshots:
     - file: assets/home.webp
       alt: Jellyfin home screen with the media library, continue watching, and recently added movies in dark theme
-    - file: assets/library.webp
-      alt: Movie library grid with artwork, release years, and a watched marker in light theme
-    - file: assets/movie.webp
-      alt: Movie page with poster, description, genres, video details, and the cast and crew list
-    - file: assets/player.webp
-      alt: Built-in web player with the control bar, playback progress, and remaining time
-    - file: assets/dashboard.webp
-      alt: Admin dashboard with the server version, libraries, connected devices, and the activity log
   updated_at: "2026-10-25"

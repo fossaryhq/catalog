@@ -205,12 +205,4 @@ content:
   screenshots:
     - file: assets/vault.webp
       alt: Vaultwarden vault with a list of items in dark theme
-    - file: assets/item.webp
-      alt: Item view with the username, password, and website in light theme
-    - file: assets/generator.webp
-      alt: Password generator with length and character set options
-    - file: assets/two-step-login.webp
-      alt: Two-step login settings with an authenticator app, passkey, and Duo
-    - file: assets/admin-diagnostics.webp
-      alt: Admin panel with versions, database, and instance check results
   updated_at: "2026-10-09"
