@@ -18,6 +18,15 @@ resource limits.
 > (`NAVIDROME_INSIGHTS=false`). One variable turns them back on if you want to
 > support the project with data.
 
+### First run with Docker Compose
+
+Point the recipe at your existing music folder, start the container, and create
+the first administrator account before exposing the web port. Start with a
+tagged album and confirm that it appears under the right artist and plays in
+the web player. To read the same library on your phone, connect a Subsonic
+client over HTTPS. Keep a separate backup of the music files as well as the
+Navidrome data volume: playlists and listening history live in that volume.
+
 <!-- coverage:security-assessment -->
 
 ### Security assessment
