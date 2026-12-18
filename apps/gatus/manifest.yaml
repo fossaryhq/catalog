@@ -184,8 +184,4 @@ content:
   screenshots:
     - file: assets/dashboard.webp
       alt: Gatus dashboard grouping healthy infrastructure and public service checks in dark mode
-    - file: assets/endpoint-details.webp
-      alt: Endpoint detail view with successful conditions and a response-time history chart
-    - file: assets/announcements.webp
-      alt: Gatus status dashboard showing an operational announcement above monitored services
   updated_at: "2026-10-09"

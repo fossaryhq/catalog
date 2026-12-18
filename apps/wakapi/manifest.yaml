@@ -180,8 +180,4 @@ content:
   - file: assets/summary.webp
     alt: Wakapi seven-day summary in dark mode with project, language, editor, and operating-system
       charts
-  - file: assets/projects.webp
-    alt: Wakapi projects overview in dark mode with four projects ordered by recent activity
-  - file: assets/project.webp
-    alt: Wakapi project detail in dark mode with branch, language, editor, and file charts
   updated_at: '2026-12-17'

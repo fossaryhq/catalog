@@ -178,8 +178,4 @@ content:
   screenshots:
   - file: assets/json.webp
     alt: IT Tools native JSON-to-YAML conversion with original configuration data in light mode
-  - file: assets/hash.webp
-    alt: IT Tools native hash calculator with original sample text in dark mode
-  - file: assets/base64.webp
-    alt: IT Tools native Base64 Unicode encoding and decoding of original sample text in light mode
   updated_at: '2026-10-25'

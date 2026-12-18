@@ -219,12 +219,4 @@ content:
   screenshots:
     - file: assets/files.webp
       alt: Nextcloud file manager with the folder list, sizes, and modification dates in light theme
-    - file: assets/sharing.webp
-      alt: Folder sharing panel with a user's permissions, an internal link, and a public link
-    - file: assets/photos.webp
-      alt: Photo directory in tile view with image previews in dark theme
-    - file: assets/users.webp
-      alt: Account management with the user list, groups, and administrator rights
-    - file: assets/admin.webp
-      alt: Security and setup checks with warnings about HTTPS and headers in dark theme
   updated_at: "2026-10-09"

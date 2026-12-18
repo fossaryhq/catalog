@@ -214,12 +214,4 @@ content:
   screenshots:
     - file: assets/dashboard.webp
       alt: Dashboard in light theme with counts of links, collections and tags, and the four most recent bookmarks showing the previews Linkwarden saved
-    - file: assets/collection.webp
-      alt: One collection in dark theme with three saved pages, each with its preview, the site it came from and the date it was kept
-    - file: assets/links.webp
-      alt: Every bookmark in one grid with previews, source sites, collections and the icons of the formats preserved for each
-    - file: assets/reader.webp
-      alt: A bookmark's own page in dark theme with its tag, the reader's note, and the four preserved formats — webpage, screenshot, PDF and readable copy
-    - file: assets/settings.webp
-      alt: Account settings with the display name, username and interface language, and the import, export and account deletion controls
   updated_at: "2026-10-09"

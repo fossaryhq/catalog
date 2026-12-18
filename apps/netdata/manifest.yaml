@@ -204,9 +204,4 @@ content:
   - file: assets/overview.webp
     alt: Netdata native metric overview with real host CPU, memory, disk and network measurements in dark
       mode
-  - file: assets/nodes.webp
-    alt: Netdata local node table showing the monitored host and real resource measurements in its default
-      dark theme
-  - file: assets/alerts.webp
-    alt: Netdata native table of configured running alert rules for the monitored host in dark mode
   updated_at: '2026-10-30'

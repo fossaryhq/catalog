@@ -15,9 +15,11 @@ A recipe is published only when it meets the full contract in
 - Describe backup, update, rollback, and removal separately.
 - Explain the risk behind `privileged`, host networking, or a Docker socket mount.
 - Never claim a full smoke test on the strength of a syntax check.
-- Ship up to five local screenshots; none are required while the MVP catalog is
-  being filled, and three to five remain the standard for launch. Localized
-  descriptions and a star count with its check date are required either way.
+- Ship at least one strong shared English-UI screenshot from the real running
+  application with real, publishable data (up to five related views), with the
+  Fossary watermark and rights recorded in `assets/MEDIA-SOURCES`/`NOTICE` when
+  third-party material appears; locales do not duplicate screenshot files.
+  Localized descriptions and a star count with its check date are required too.
 - Include Caddy, Nginx, and Traefik examples.
 - Verify every recipe with a mandatory `smoke-test.sh` on the CI schedule, drafts
   included: the smoke workflow does not look at `publication_status`.

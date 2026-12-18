@@ -184,12 +184,6 @@ content:
   description: description.md
   logo: assets/logo.svg
   screenshots:
-  - file: assets/dashboard.webp
-    alt: Kavita home dashboard in dark mode with continue-reading and recently added series
   - file: assets/library.webp
-    alt: Kavita comics library in dark mode showing a grid of series covers
-  - file: assets/series.webp
-    alt: Kavita series detail page in dark mode with cover, metadata, summary, and issue list
-  - file: assets/reader.webp
-    alt: Kavita comic reader in dark mode showing an illustrated page
+    alt: Kavita Books library in dark mode showing classic public-domain books with their historical covers
   updated_at: '2026-12-17'

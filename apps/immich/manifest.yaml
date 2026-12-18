@@ -252,12 +252,4 @@ content:
   screenshots:
     - file: assets/timeline.webp
       alt: Immich timeline with photos grouped by date in dark theme
-    - file: assets/albums.webp
-      alt: Album list with covers, capture period, and photo counts in light theme
-    - file: assets/search.webp
-      alt: Smart search results for a query about mountains and a lake, with no manual tags
-    - file: assets/asset-detail.webp
-      alt: Asset viewer with a side panel showing date, file size, and the album it appears in
-    - file: assets/admin-settings.webp
-      alt: Machine learning settings in the admin panel with smart search, duplicate detection, facial recognition, and OCR sections
   updated_at: "2026-10-25"

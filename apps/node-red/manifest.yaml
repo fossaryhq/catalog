@@ -195,8 +195,4 @@ content:
   screenshots:
     - file: assets/editor.webp
       alt: Node-RED editor with the flow explorer, node palette, and a workflow canvas
-    - file: assets/flow.webp
-      alt: Node-RED workflow editor with the Morning briefing flow selected
-    - file: assets/palette.webp
-      alt: Node-RED editor showing the built-in palette beside a workflow canvas
   updated_at: "2026-10-25"

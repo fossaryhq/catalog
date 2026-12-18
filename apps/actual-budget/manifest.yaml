@@ -204,12 +204,4 @@ content:
   screenshots:
     - file: assets/budget.webp
       alt: The budget for September with every category assigned and nothing left to budget
-    - file: assets/accounts.webp
-      alt: The combined transaction list of all accounts with payees, categories, and cleared marks
-    - file: assets/reports.webp
-      alt: The reports dashboard with income, expenses, net worth, and cash flow widgets in dark theme
-    - file: assets/cashflow.webp
-      alt: The cash flow report for the month with income and expense bars over the running balance in dark theme
-    - file: assets/settings.webp
-      alt: Settings with the client and server versions, themes, number and date formats, and the interface language
   updated_at: "2026-10-09"

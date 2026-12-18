@@ -174,9 +174,4 @@ content:
   screenshots:
     - file: assets/board.webp
       alt: Vikunja kanban board with household project tasks grouped by progress
-    - file: assets/list.webp
-      alt: Vikunja task list with due dates, priorities, and labels in dark mode
-    - file: assets/task.webp
-      alt: Vikunja task details with recovery steps, assignee, labels, and an
-        attachment
   updated_at: '2026-10-25'

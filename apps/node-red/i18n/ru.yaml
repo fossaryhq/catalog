@@ -14,5 +14,3 @@ smoke_test_limitations:
   - Smoke-flow проверяет API редактора и runtime; сторонние узлы палитры и внешние интеграции не проверяются.
 screenshot_alts:
   - Редактор Node-RED с проводником потоков, палитрой узлов и рабочим полотном
-  - Редактор Node-RED с выбранным потоком Morning briefing
-  - Редактор Node-RED со встроенной палитрой рядом с полотном workflow

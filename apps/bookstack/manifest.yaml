@@ -164,8 +164,4 @@ content:
   screenshots:
     - file: assets/library.webp
       alt: BookStack library with home operations, household, and project handbooks
-    - file: assets/book.webp
-      alt: BookStack operations handbook organized into chapters and pages
-    - file: assets/page.webp
-      alt: BookStack backup runbook with a checklist and recovery procedure in dark mode
   updated_at: '2026-10-25'

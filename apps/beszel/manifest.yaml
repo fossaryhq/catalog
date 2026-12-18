@@ -189,8 +189,4 @@ content:
   screenshots:
   - file: assets/overview.webp
     alt: Beszel overview with real metrics from a localized recipe sandbox
-  - file: assets/system.webp
-    alt: Beszel system detail showing native resource history charts in dark mode
-  - file: assets/alerts.webp
-    alt: Beszel native alert configuration for the monitored sandbox in light mode
   updated_at: '2026-10-25'

@@ -206,12 +206,4 @@ content:
   screenshots:
     - file: assets/dashboard.webp
       alt: Syncthing main screen with two synchronised folders and a connected remote device
-    - file: assets/folder.webp
-      alt: Expanded folder card with the path, file count, sync type, and versioning setting
-    - file: assets/device.webp
-      alt: Remote device card with its address, connection type, and the shared folders
-    - file: assets/settings.webp
-      alt: Web interface settings with the user and password fields, the HTTPS switch, and the theme selector
-    - file: assets/folder-edit.webp
-      alt: Folder edit dialog with the sharing, versioning, and ignore pattern tabs
   updated_at: "2026-10-25"
