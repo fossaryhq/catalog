@@ -1,0 +1,147 @@
+schema_version: 6
+publication_status: published
+slug: changedetection
+name: changedetection.io
+tagline: Track changes to web pages and compare saved versions
+summary: Watch a release page, a price or a security bulletin. changedetection.io
+  highlights edits between snapshots and can send the differences by email or webhook.
+status: active
+editorial_status: experimental
+links:
+  website: https://changedetection.io/
+  source: https://github.com/dgtlmoon/changedetection.io
+  documentation: https://changedetection.io/tutorials
+  issues: https://github.com/dgtlmoon/changedetection.io/issues
+classification:
+  categories:
+  - Monitoring
+  tags:
+  - website-monitoring
+  - change-detection
+  - notifications
+  implementation_languages:
+  - Python
+  alternatives_to: []
+license:
+  spdx: Apache-2.0
+  kind: open_source
+  restrictions: []
+  notes: null
+localization:
+  ui_languages:
+  - en
+  - ru
+  docs_languages:
+  - en
+clients:
+  web: true
+  android: false
+  ios: false
+  desktop: false
+auth:
+  oidc: none
+  saml: none
+  two_factor: none
+  proxy_header: false
+requirements:
+  architectures:
+  - amd64
+  - arm64
+  - armv7
+  min_cpu_cores: 1
+  min_ram_mb: 512
+  recommended_ram_mb: 1024
+  min_disk_gb: 2
+  gpu:
+    required: false
+    supported: false
+  database: none
+  dependencies: []
+operations:
+  install_difficulty: 1
+  installation_levels:
+    home: supported
+    vps: supported
+    reliable: unsupported
+  maintenance_difficulty: 2
+  backup_supported: true
+  restore_tested: false
+  healthcheck: true
+  reverse_proxy_required: false
+  update_complexity: in_place
+recipe:
+  id: changedetection-compose
+  version: 1
+  compose_file: compose.yaml
+  env_example: .env.example
+  installation: installation.md
+  troubleshooting: troubleshooting.md
+  supported_docker_compose: '>=2.24.0'
+  application_version: 0.71.4
+  images:
+  - name: dgtlmoon/changedetection.io
+    tag_source: env
+  tested_at: '2026-12-18'
+  tested_architectures:
+    amd64: not_tested
+    arm64: not_tested
+    armv7: not_tested
+  smoke_test: not_tested
+  license: MIT
+  smoke_test_limitations:
+  - Docker smoke and restore checks are pending.
+security:
+  public_exposure: supported
+  default_bind: localhost
+  privileged: false
+  host_network: false
+  docker_socket: false
+  known_risks:
+  - The dashboard starts without a password. Anyone with access can configure requests
+    from your server and read saved pages.
+  assessment:
+    status: warnings
+    assessed_at: '2026-12-18'
+upstream:
+  release_source: github
+  repository: dgtlmoon/changedetection.io
+  last_release_at: '2026-12-17'
+  last_checked_at: '2026-12-18T13:28:07Z'
+  stars: 36521
+  stars_checked_at: '2026-12-18T13:28:07Z'
+  releases_last_year: 50
+  releases_checked_at: '2026-12-18T13:28:07Z'
+update_tracking:
+  releases:
+    status: current
+    checked_at: '2026-12-18T13:28:07Z'
+    latest_version: 0.71.4
+  critical_vulnerabilities:
+    status: unknown
+    checked_at: null
+    critical_count: null
+    scanner: null
+    ids: []
+  breaking_updates:
+    status: unknown
+    checked_at: null
+  compose_changes:
+    status: not_tracked
+    checked_at: null
+  outdated_images:
+    status: unknown
+    checked_at: null
+    images: []
+update_policy:
+  images:
+  - image: dgtlmoon/changedetection.io
+    provider: docker_hub
+    repository: dgtlmoon/changedetection.io
+  compose: null
+content:
+  description: description.md
+  logo: assets/logo.svg
+  screenshots:
+  - file: assets/watchlist.webp
+    alt: Five watched pages grouped by topic, with a detected change on Hacker News
+  updated_at: '2026-12-18'

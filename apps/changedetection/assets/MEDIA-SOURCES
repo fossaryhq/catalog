@@ -1,0 +1,10 @@
+watchlist.webp — English UI of a running changedetection.io 0.71.4 instance,
+2026-12-18. Source https://github.com/dgtlmoon/changedetection.io/tree/0.71.4
+(Apache-2.0, upstream contributors). Fossary watermark in a separate footer.
+Only descriptive watch names, tags and application status appear. No articles,
+images or other content from monitored pages is reproduced.
+https://news.ycombinator.com/
+https://www.debian.org/security/
+https://docs.docker.com/compose/release-notes/
+https://caddyserver.com/docs/
+https://github.com/dgtlmoon/changedetection.io/releases
