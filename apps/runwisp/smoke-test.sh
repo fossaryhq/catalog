@@ -111,13 +111,71 @@ if bash ./restore.sh invalid.tar.gz; then
   fail "An archive that is not a RunWisp backup was accepted"
 fi
 
-bash ./restore.sh "$archive"
+if ! restore_out="$(bash ./restore.sh "$archive")"; then
+  fail "A valid backup could not be restored"
+fi
+[[ "$restore_out" == *"Backup created:"* ]] || fail "restore.sh did not save a safety backup"
+[[ "$restore_out" == *"Backup restored from: $archive"* ]] || fail "restore.sh did not report success"
 wait_healthy
+[[ -n "$(docker compose ps --status running --quiet runwisp)" ]] ||
+  fail "restore.sh did not restart a running instance"
 grep -q smoke-output-42 <<<"$(runwisp logs smoke-ok)"
 grep -q smoke-stderr <<<"$(runwisp logs smoke-fail 2>&1)"
 grep -q smoke-output-42 <<<"$(remote run smoke-ok)"
 
-# A backup of a stopped instance must not start it.
+# A failed or interrupted restore must leave the current data and service state alone.
+cat >> config/runwisp.toml <<'TOML'
+
+[tasks.smoke-after-restore]
+run = "echo after-restore-marker"
+TOML
+runwisp reload
+grep -q after-restore-marker <<<"$(remote run smoke-after-restore)"
+
+head -c 512 "$archive" > truncated.tar.gz
+if bash ./restore.sh truncated.tar.gz; then
+  fail "A truncated archive was accepted"
+fi
+wait_healthy
+grep -q after-restore-marker <<<"$(remote run smoke-after-restore)"
+[[ -n "$(docker compose ps --status running --quiet runwisp)" ]] ||
+  fail "A failed restore left a running instance stopped"
+
+python3 - <<'PY'
+import io
+import tarfile
+
+with tarfile.open("interrupted.tar.gz", "w:gz") as archive:
+    entries = [
+        ("etc/runwisp", b"not-a-directory\n"),
+        ("etc/runwisp/runwisp.toml", b"staged\n"),
+        ("var/lib/runwisp/runwisp.db", b"staged\n"),
+    ]
+    for name, data in entries:
+        info = tarfile.TarInfo(name)
+        info.size = len(data)
+        archive.addfile(info, io.BytesIO(data))
+PY
+if bash ./restore.sh interrupted.tar.gz; then
+  fail "A partially extractable archive was accepted"
+fi
+wait_healthy
+grep -q after-restore-marker <<<"$(remote run smoke-after-restore)"
+[[ -n "$(docker compose ps --status running --quiet runwisp)" ]] ||
+  fail "An interrupted restore left a running instance stopped"
+
+# A stopped instance stays stopped through backup and restore.
+docker compose stop runwisp
+if ! restore_out="$(bash ./restore.sh "$archive")"; then
+  fail "A valid backup could not be restored while stopped"
+fi
+[[ "$restore_out" == *"Backup restored from: $archive"* ]] || fail "restore.sh did not report success while stopped"
+[[ -z "$(docker compose ps --status running --quiet)" ]] ||
+  fail "restore.sh started a stopped instance"
+docker compose start runwisp
+wait_healthy
+grep -q smoke-output-42 <<<"$(runwisp logs smoke-ok)"
+
 docker compose stop runwisp
 bash ./backup.sh
 [[ -z "$(docker compose ps --status running --quiet)" ]] ||

@@ -174,13 +174,19 @@ Restoring replaces the database, the run output, and `config/`:
 
 ```bash
 ./restore.sh ./backups/runwisp-YYYYMMDDTHHMMSS.NNNNNNNNNZ.tar.gz
-docker compose up -d --wait
 docker compose exec runwisp runwisp list
 ```
 
-The script rejects a file that is not a RunWisp backup and saves the current
-state first. On a new server, prepare the recipe files and `.env` before running
-it. Afterward, sign in and check that your tasks and their history are there.
+The script rejects anything that is not a RunWisp backup, records whether
+RunWisp is running, and prints the path of a safety backup of the current state.
+It extracts the archive into a temporary location and checks the required files
+before replacing anything. If extraction or replacement fails, it rolls back to
+the previous files and keeps the service in the state it was in before the
+restore. A running instance is started again; a stopped instance stays stopped.
+On a new server, prepare the recipe files and `.env` before running it, then
+start the service with `docker compose up -d --wait`; use the same command after
+a restore when the instance was stopped. Afterward, sign in and check that your
+tasks and their history are there.
 
 ### Update
 

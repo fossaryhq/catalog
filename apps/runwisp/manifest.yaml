@@ -1,5 +1,5 @@
 schema_version: 6
-publication_status: draft
+publication_status: published
 
 slug: runwisp
 name: RunWisp
@@ -94,13 +94,13 @@ recipe:
   images:
     - name: runwisp/runwisp
       tag_source: env
-  tested_at: "2026-12-17"
+  tested_at: "2026-12-19"
   tested_architectures:
     amd64: passed
     arm64: not_tested
   smoke_test: full
   check_history:
-    - tested_at: "2026-12-17"
+    - tested_at: "2026-12-19"
       application_version: 1.14.0
       recipe_version: 1
       tested_architectures:
@@ -110,7 +110,7 @@ recipe:
       restore_tested: true
   license: MIT
   smoke_test_limitations:
-    - The smoke test passed on amd64 on 2026-12-17. It covers password login, a config reload, a successful, a failing, and a scheduled run, and a restore after losing the volume and the configuration. arm64 was not tested.
+    - The smoke test passed on amd64 on 2026-12-19. It covers password login, a config reload, a successful, a failing, and a scheduled run, backup and restore after losing the volume and the configuration, rejection of invalid, truncated, and partially extractable archives with the current data kept, and keeping a stopped instance stopped through backup and restore. arm64 was not tested.
     - Alert channels, services, and tasks that need extra programs or mounted directories are not part of the test.
 
 security:
@@ -126,22 +126,22 @@ security:
     - One password gives full control of the web UI and API. There are no user accounts, two-factor authentication, or single sign-on in this build.
   assessment:
     status: warnings
-    assessed_at: "2026-12-17"
+    assessed_at: "2026-12-19"
 
 upstream:
   release_source: github
   repository: runwisp/runwisp
   last_release_at: "2026-12-15"
-  last_checked_at: "2026-12-17T15:50:22Z"
-  stars: 123
-  stars_checked_at: "2026-12-17T15:50:22Z"
+  last_checked_at: "2026-12-19T08:03:58Z"
+  stars: 125
+  stars_checked_at: "2026-12-19T08:03:58Z"
   releases_last_year: 22
-  releases_checked_at: "2026-12-17T15:50:22Z"
+  releases_checked_at: "2026-12-19T08:03:58Z"
 
 update_tracking:
   releases:
     status: current
-    checked_at: "2026-12-17T15:50:22Z"
+    checked_at: "2026-12-19T08:03:58Z"
     latest_version: "1.14.0"
   critical_vulnerabilities:
     status: no_findings
@@ -172,8 +172,4 @@ content:
   screenshots:
     - file: assets/overview.webp
       alt: RunWisp overview in the dark theme with a 24-hour chart of runs, running services, upcoming tasks, and recent activity
-    - file: assets/task-history.webp
-      alt: Run history of a nightly database backup in the light theme next to the output of the selected run
-    - file: assets/failed-run.webp
-      alt: A failed nightly backup restore test in the dark theme with its exit code and output
-  updated_at: "2026-12-17"
+  updated_at: "2026-12-19"
