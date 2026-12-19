@@ -144,8 +144,8 @@ upstream:
 update_tracking:
   releases:
     status: update_available
-    checked_at: "2026-11-16T12:50:46.035Z"
-    latest_version: "2.8.0"
+    checked_at: "2026-12-19T10:06:25.029Z"
+    latest_version: "2.9.1"
   critical_vulnerabilities:
     status: unknown
     checked_at: null
