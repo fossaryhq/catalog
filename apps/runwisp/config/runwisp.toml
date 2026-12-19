@@ -1,0 +1,16 @@
+# Every task and service lives in this file; the web UI never edits it.
+# Apply a change with: docker compose exec runwisp runwisp reload
+# All keys: https://docs.runwisp.com/configuration/overview/
+
+[defaults]
+# Without a limit every run is kept forever.
+keep_runs = 200
+
+[tasks.disk-space]
+description = "Fails when the disk holding the RunWisp data is more than 90% full"
+cron = "*/15 * * * *"
+run = """
+used=$(df -P /var/lib/runwisp | awk 'NR == 2 { print $5 + 0 }')
+echo "Disk usage: $used%"
+[ "$used" -le 90 ]
+"""

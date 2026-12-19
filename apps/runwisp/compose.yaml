@@ -1,0 +1,25 @@
+name: runwisp
+
+services:
+  runwisp:
+    image: runwisp/runwisp:${RUNWISP_VERSION:-1.14.0}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${RUNWISP_PORT:-9477}:9477"
+    environment:
+      RUNWISP_PASSWORD: ${RUNWISP_PASSWORD:?Set RUNWISP_PASSWORD in .env}
+      RUNWISP_TRUSTED_PROXIES: ${RUNWISP_TRUSTED_PROXIES:-172.16.0.0/12}
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      # Mount the directory, not runwisp.toml alone: editors that replace the
+      # file on save would leave the container reading the old copy.
+      - ${RUNWISP_CONFIG_DIR:-./config}:/etc/runwisp
+      - runwisp-data:/var/lib/runwisp
+    # The image ships its own healthcheck, `runwisp status`.
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 20s
+
+volumes:
+  runwisp-data:
+    name: ${RUNWISP_DATA_VOLUME:-runwisp-data}

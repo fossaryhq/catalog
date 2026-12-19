@@ -1,0 +1,14 @@
+http:
+  routers:
+    runwisp:
+      rule: Host(`runwisp.example.com`)
+      entryPoints:
+        - websecure
+      service: runwisp
+      tls:
+        certResolver: letsencrypt
+  services:
+    runwisp:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:9477

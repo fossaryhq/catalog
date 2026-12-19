@@ -1,0 +1,175 @@
+schema_version: 6
+publication_status: published
+
+slug: runwisp
+name: RunWisp
+tagline: Cron jobs and services with run history, output, and alerts
+summary: >-
+  RunWisp runs cron jobs and long-running services from a single TOML file, keeps the exit code, duration, and output of every run, and shows them in a web UI. It can retry failed jobs and send alerts. This recipe stores its data in SQLite, protects the UI with a password, and needs one small container.
+
+status: active
+editorial_status: experimental
+
+links:
+  website: https://runwisp.com/
+  source: https://github.com/runwisp/runwisp
+  documentation: https://docs.runwisp.com/
+  issues: https://github.com/runwisp/runwisp/issues
+
+classification:
+  categories:
+    - Automation
+  tags:
+    - cron
+    - scheduler
+    - process-supervisor
+    - automation
+    - notifications
+  implementation_languages:
+    - Go
+    - TypeScript
+  alternatives_to:
+    - Cronitor
+
+license:
+  spdx: GPL-3.0-or-later
+  kind: open_source
+  restrictions: []
+  notes: null
+
+localization:
+  ui_languages:
+    - en
+  docs_languages:
+    - en
+
+clients:
+  web: true
+  android: false
+  ios: false
+  desktop: false
+
+auth:
+  oidc: none
+  saml: none
+  two_factor: none
+  proxy_header: false
+
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  min_cpu_cores: 1
+  min_ram_mb: 128
+  recommended_ram_mb: 256
+  min_disk_gb: 1
+  gpu:
+    required: false
+    supported: false
+  database: sqlite
+  dependencies: []
+
+operations:
+  install_difficulty: 2
+  installation_levels:
+    home: supported
+    vps: supported
+    reliable: unsupported
+  maintenance_difficulty: 2
+  backup_supported: true
+  restore_tested: true
+  healthcheck: true
+  reverse_proxy_required: false
+  update_complexity: in_place
+
+recipe:
+  id: runwisp-compose
+  version: 1
+  compose_file: compose.yaml
+  env_example: .env.example
+  installation: installation.md
+  troubleshooting: troubleshooting.md
+  supported_docker_compose: ">=2.24.0"
+  application_version: 1.14.0
+  images:
+    - name: runwisp/runwisp
+      tag_source: env
+  tested_at: "2026-12-19"
+  tested_architectures:
+    amd64: passed
+    arm64: not_tested
+  smoke_test: full
+  check_history:
+    - tested_at: "2026-12-19"
+      application_version: 1.14.0
+      recipe_version: 1
+      tested_architectures:
+        amd64: passed
+        arm64: not_tested
+      smoke_test: full
+      restore_tested: true
+  license: MIT
+  smoke_test_limitations:
+    - The smoke test passed on amd64 on 2026-12-19. It covers password login, a config reload, a successful, a failing, and a scheduled run, backup and restore after losing the volume and the configuration, rejection of invalid, truncated, and partially extractable archives with the current data kept, and keeping a stopped instance stopped through backup and restore. arm64 was not tested.
+    - Alert channels, services, and tasks that need extra programs or mounted directories are not part of the test.
+
+security:
+  public_exposure: supported
+  default_bind: localhost
+  privileged: false
+  host_network: false
+  docker_socket: false
+  known_risks:
+    - RunWisp executes shell commands from runwisp.toml; someone who can change that file can run anything inside the container and reach every directory mounted into it.
+    - The container runs as root by default, which RunWisp needs to run a task as another user. The recipe grants no extra capabilities, host networking, or Docker socket.
+    - Run output is stored unencrypted in the data volume and in backups; a task that prints a secret leaves it there.
+    - One password gives full control of the web UI and API. There are no user accounts, two-factor authentication, or single sign-on in this build.
+  assessment:
+    status: warnings
+    assessed_at: "2026-12-19"
+
+upstream:
+  release_source: github
+  repository: runwisp/runwisp
+  last_release_at: "2026-12-15"
+  last_checked_at: "2026-12-19T08:03:58Z"
+  stars: 125
+  stars_checked_at: "2026-12-19T08:03:58Z"
+  releases_last_year: 22
+  releases_checked_at: "2026-12-19T08:03:58Z"
+
+update_tracking:
+  releases:
+    status: current
+    checked_at: "2026-12-19T08:03:58Z"
+    latest_version: "1.14.0"
+  critical_vulnerabilities:
+    status: no_findings
+    checked_at: "2026-12-17T15:44:33Z"
+    critical_count: 0
+    scanner: Trivy 0.74.0
+    ids: []
+  breaking_updates:
+    status: unknown
+    checked_at: null
+  compose_changes:
+    status: not_tracked
+    checked_at: null
+  outdated_images:
+    status: current
+    checked_at: "2026-12-17T15:50:22Z"
+    images: []
+update_policy:
+  images:
+    - image: runwisp/runwisp
+      provider: docker_hub
+      repository: runwisp/runwisp
+  compose: null
+
+content:
+  description: description.md
+  logo: assets/logo.svg
+  screenshots:
+    - file: assets/overview.webp
+      alt: RunWisp overview in the dark theme with a 24-hour chart of runs, running services, upcoming tasks, and recent activity
+  updated_at: "2026-12-19"

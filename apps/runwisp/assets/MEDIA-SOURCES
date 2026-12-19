@@ -1,0 +1,7 @@
+overview.webp — English overview of a running RunWisp 1.14.0 instance using the
+official `runwisp demo` dataset from the runwisp/runwisp:1.14.0 image,
+supplied in public PR #82 by the RunWisp maintainer on 2026-12-17. Only demo
+tasks, demo run history and demo system-resource values appear; no real
+customer data, file paths or secrets are shown. Fossary watermark in a
+separate footer. Source:
+https://github.com/runwisp/runwisp/tree/v1.14.0
