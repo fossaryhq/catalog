@@ -1,0 +1,164 @@
+schema_version: 6
+publication_status: published
+slug: umami
+name: Umami
+tagline: Privacy-friendly web analytics without cookies
+summary: >-
+  Umami is a self-hosted web analytics platform. A small tracker script sends
+  page views and events from your websites to your own server — no cookies, no
+  cross-site tracking. This recipe runs the official image with PostgreSQL 16
+  and needs one application container and one database.
+status: active
+editorial_status: experimental
+links:
+  website: https://umami.is/
+  source: https://github.com/umami-software/umami
+  documentation: https://umami.is/docs
+  issues: https://github.com/umami-software/umami/issues
+classification:
+  categories:
+    - Analytics
+  tags:
+    - analytics
+    - privacy
+    - statistics
+  implementation_languages:
+    - TypeScript
+  alternatives_to:
+    - Google Analytics
+license:
+  spdx: MIT
+  kind: open_source
+  restrictions: []
+  notes: Umami is MIT licensed, including the self-hosted build this recipe deploys. Umami Cloud hosting is a separate paid service and is not used. The recipe is MIT licensed. See assets/NOTICE for the logo source and copyright.
+localization:
+  ui_languages:
+    - en
+    - ru
+  docs_languages:
+    - en
+clients:
+  web: true
+  android: false
+  ios: false
+  desktop: false
+auth:
+  oidc: none
+  saml: none
+  two_factor: native
+  proxy_header: false
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  min_cpu_cores: 1
+  min_ram_mb: 1024
+  recommended_ram_mb: 2048
+  min_disk_gb: 5
+  gpu:
+    required: false
+    supported: false
+  database: postgresql
+  dependencies: []
+operations:
+  install_difficulty: 2
+  installation_levels:
+    home: supported
+    vps: supported
+    reliable: unsupported
+  maintenance_difficulty: 2
+  backup_supported: true
+  restore_tested: true
+  healthcheck: true
+  reverse_proxy_required: false
+  update_complexity: manual_steps
+recipe:
+  id: umami-compose
+  version: 1
+  compose_file: compose.yaml
+  env_example: .env.example
+  installation: installation.md
+  troubleshooting: troubleshooting.md
+  supported_docker_compose: ">=2.24.0"
+  application_version: 3.5.1
+  images:
+    - name: ghcr.io/umami-software/umami
+      tag_source: env
+    - name: postgres
+      tag_source: pinned
+  tested_at: "2026-12-20"
+  tested_architectures:
+    amd64: passed
+    arm64: not_tested
+  smoke_test: full
+  check_history:
+    - tested_at: "2026-12-20"
+      application_version: 3.5.1
+      recipe_version: 1
+      tested_architectures:
+        amd64: passed
+        arm64: not_tested
+      smoke_test: full
+      restore_tested: true
+  license: MIT
+  smoke_test_limitations:
+    - The recipe smoke test covers the heartbeat, the sign-in page, API sign-in as the seeded administrator, website creation, tracker script delivery, and backup/restore of the PostgreSQL contents on amd64. arm64 was not tested.
+    - Two-factor enrolment, HTTPS proxies, tracker ingestion from real websites, and cross-version migrations are not covered.
+security:
+  public_exposure: supported
+  default_bind: localhost
+  privileged: false
+  host_network: false
+  docker_socket: false
+  known_risks:
+    - The seeded administrator signs in with the well-known password "umami" and Umami forces a change at first sign-in; publish the dashboard only after changing it through the SSH tunnel.
+    - Changing or losing APP_SECRET signs out every session; losing TWO_FACTOR_ENCRYPTION_KEY makes TOTP codes undecryptable for accounts with two-factor authentication enabled. Keep both with the encrypted backup.
+    - Anyone who can read .env can read the database password and session secret and owns the instance; keep it mode 600 and out of Git.
+    - Collected events are pseudonymised, but page paths and referrer URLs can still reveal sensitive details; treat backups as private data.
+    - Backups are not end-to-end encrypted and contain accounts, sessions, statistics and secrets.
+  assessment:
+    status: warnings
+    assessed_at: "2026-12-20"
+upstream:
+  release_source: github
+  repository: umami-software/umami
+  last_release_at: "2026-12-02"
+  last_checked_at: "2026-12-20T07:13:51Z"
+  stars: 40906
+  stars_checked_at: "2026-12-20T07:13:51Z"
+  releases_last_year: 8
+  releases_checked_at: "2026-12-20T07:13:51Z"
+update_tracking:
+  releases:
+    status: current
+    checked_at: "2026-12-20T07:13:51Z"
+    latest_version: "3.5.1"
+  critical_vulnerabilities:
+    status: unknown
+    checked_at: null
+    critical_count: null
+    scanner: null
+    ids: []
+  breaking_updates:
+    status: unknown
+    checked_at: null
+  compose_changes:
+    status: not_tracked
+    checked_at: null
+  outdated_images:
+    status: unknown
+    checked_at: null
+    images: []
+update_policy:
+  images:
+    - image: ghcr.io/umami-software/umami
+      provider: ghcr
+      repository: umami-software/umami
+  compose: null
+content:
+  description: description.md
+  logo: assets/logo.svg
+  screenshots:
+    - file: assets/overview.webp
+      alt: Umami dashboard in the light theme with visitor, visit and view statistics and a thirty-day chart for a tracked link
+  updated_at: "2026-12-20"

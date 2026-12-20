@@ -1,0 +1,14 @@
+http:
+  routers:
+    umami:
+      rule: Host(`umami.example.com`)
+      entryPoints:
+        - websecure
+      service: umami
+      tls:
+        certResolver: letsencrypt
+  services:
+    umami:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:3000
