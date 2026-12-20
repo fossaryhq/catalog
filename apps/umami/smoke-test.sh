@@ -91,6 +91,10 @@ bash "$app_dir/restore.sh" "${archives[0]}"
   --command="SELECT to_regclass('public.fossary_restore_check');" | grep --quiet fossary_restore_check
 
 # The restored instance still serves the website created before the backup.
+# The published host port is ephemeral (0), so resolve it again after the
+# restore recreated the containers.
+published="$("${compose[@]}" port umami 3000)"
+base="http://${published}"
 curl --fail --silent --show-error \
   --retry 10 --retry-all-errors --retry-delay 3 \
   --connect-timeout 3 --max-time 30 \
