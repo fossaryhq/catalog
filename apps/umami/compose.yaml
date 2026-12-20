@@ -1,0 +1,58 @@
+name: umami
+
+services:
+  umami:
+    image: ghcr.io/umami-software/umami:${UMAMI_VERSION:-3.5.1}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${UMAMI_PORT:-3000}:3000"
+    environment:
+      # Все данные — в PostgreSQL; миграции выполняются при старте контейнера.
+      # All state lives in PostgreSQL; migrations run when the container starts.
+      DATABASE_URL: postgresql://${UMAMI_DB_USER:-umami}:${UMAMI_DB_PASSWORD}@db:5432/${UMAMI_DB_NAME:-umami}
+      # openssl rand -hex 32; без APP_SECRET сессии срываются после каждого перезапуска.
+      # openssl rand -hex 32; without APP_SECRET sessions break on every restart.
+      APP_SECRET: ${APP_SECRET:?Set APP_SECRET in .env}
+      # Нужен только при включённой двухфакторной аутентификации (TOTP).
+      # Required only when two-factor authentication (TOTP) is enabled.
+      # openssl rand -hex 32
+      TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY:?Set TWO_FACTOR_ENCRYPTION_KEY in .env}
+      TZ: ${TZ:-Etc/UTC}
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://127.0.0.1:3000/api/heartbeat || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 60s
+
+  db:
+    image: postgres:16-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${UMAMI_DB_NAME:-umami}
+      POSTGRES_USER: ${UMAMI_DB_USER:-umami}
+      # Пароль только буквы и цифры: openssl rand -hex 32
+      # Alphanumeric only: openssl rand -hex 32
+      POSTGRES_PASSWORD: ${UMAMI_DB_PASSWORD:?Set UMAMI_DB_PASSWORD in .env}
+      POSTGRES_INITDB_ARGS: "--data-checksums"
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      - umami-database:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${UMAMI_DB_USER:-umami} -d ${UMAMI_DB_NAME:-umami}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 60s
+
+volumes:
+  umami-database:
+    name: ${UMAMI_DB_VOLUME:-umami-database}
