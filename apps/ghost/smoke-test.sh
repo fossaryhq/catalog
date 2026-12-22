@@ -51,7 +51,7 @@ curl --fail --silent --show-error \
   "${base}/" | grep --quiet "Ghost"
 
 owner_email="smoke@example.com"
-owner_password="SmokeOwner${project//[^A-Za-z0-9]/}"
+owner_password="Smoke!Aa1-${project//[^A-Za-z0-9]/}-Z9"
 
 # The first owner is created through the same setup endpoint the admin UI uses.
 curl --fail --silent --show-error \
