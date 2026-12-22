@@ -1,0 +1,14 @@
+http:
+  routers:
+    linkding:
+      rule: Host(`linkding.example.com`)
+      entryPoints:
+        - websecure
+      service: linkding
+      tls:
+        certResolver: letsencrypt
+  services:
+    linkding:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:9090

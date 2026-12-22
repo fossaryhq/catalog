@@ -1,0 +1,13 @@
+assets/bookmarks.webp is a capture of a throwaway linkding 1.47.0 instance started from this recipe on 2026-12-22. The account, tags and the two notes were entered by Fossary; every bookmark title, description, favicon and preview image was fetched by linkding itself from the public pages listed below, so the thumbnails are those sites' own social-preview images and icons, shown only to illustrate the application. No bookmark that linkding could not fetch a preview for is shown.
+
+Bookmarked pages (marks and images remain the property of their projects):
+- Docker Docs, Docker Compose (https://docs.docker.com/compose/)
+- Caddy documentation, reverse proxy quick-start (https://caddyserver.com/docs/quick-starts/reverse-proxy)
+- Forgejo documentation, configuration cheat sheet (https://forgejo.org/docs/latest/admin/config-cheat-sheet/)
+- Tailscale Docs, quickstart (https://tailscale.com/kb/1017/install)
+- Jellyfin documentation (https://jellyfin.org/docs/)
+- Immich documentation (https://immich.app/docs/overview/introduction)
+- Home Assistant documentation (https://www.home-assistant.io/docs/)
+- Let's Encrypt documentation (https://letsencrypt.org/docs/)
+- Nextcloud blog (https://nextcloud.com/blog/)
+The frame shows the first eight entries of the list; Docker Compose is saved below them, and Grafana's documentation page was removed from the instance because linkding found no preview image for it.
