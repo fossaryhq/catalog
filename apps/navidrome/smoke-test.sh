@@ -82,6 +82,11 @@ curl --fail --silent --show-error --location \
 grep --fixed-strings --quiet '"type":"navidrome"' "$response"
 grep --fixed-strings --quiet "\"serverVersion\":\"${version}" "$response"
 
+# The scan schedule reached Navidrome: an option it does not read would leave
+# "Periodic scan is DISABLED" in the log instead.
+navidrome_log="$("${compose[@]}" logs --no-color navidrome)"
+grep --quiet 'Scheduling periodic scan.*schedule=24h' <<<"$navidrome_log"
+
 # The media library is mounted read-only.
 if docker exec "$container_id" sh -c 'touch /music/fossary-write-check' 2>/dev/null; then
   echo "Music mount must be read-only" >&2

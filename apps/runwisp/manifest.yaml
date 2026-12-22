@@ -173,4 +173,4 @@ content:
   screenshots:
     - file: assets/overview.webp
       alt: RunWisp overview in the light theme with a 24-hour chart of runs, a task that needs attention, running services, upcoming tasks, and recent activity
-  updated_at: "2026-12-19"
+  updated_at: "2026-12-22"
