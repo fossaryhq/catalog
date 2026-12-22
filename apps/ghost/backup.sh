@@ -37,7 +37,9 @@ mkdir -p "$backup_dir"
 "${compose[@]}" stop ghost
 ghost_stopped=true
 "${compose[@]}" exec -T db sh -c 'MYSQL_PWD="$MYSQL_PASSWORD" exec mysqldump --single-transaction --quick --routines --triggers --no-tablespaces --user="$MYSQL_USER" "$MYSQL_DATABASE"' | gzip > "$staging/database.sql.gz"
-"${compose[@]}" run --rm --no-deps -T --entrypoint sh ghost -c 'tar -C /var/lib/ghost/content -cf - .' | gzip > "$staging/content.tar.gz"
+# Dereference symlinks such as the bundled source theme so the archive holds
+# regular files only and restore can reject links without losing themes.
+"${compose[@]}" run --rm --no-deps -T --entrypoint sh ghost -c 'tar --dereference -C /var/lib/ghost/content -cf - .' | gzip > "$staging/content.tar.gz"
 cp -- "$env_file" "$staging/configuration.env"
 cp -- compose.yaml "$staging/compose.yaml"
 
