@@ -127,6 +127,7 @@ update_tracking:
     status: current
     checked_at: '2026-12-18T13:28:07Z'
     latest_version: 0.71.4
+    latest_tag: "0.71.4"
   critical_vulnerabilities:
     status: unknown
     checked_at: null

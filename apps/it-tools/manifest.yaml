@@ -150,6 +150,7 @@ update_tracking:
     status: current
     checked_at: '2026-10-25T08:23:51Z'
     latest_version: 2024.10.22-7ca5933
+    latest_tag: "v2024.10.22-7ca5933"
   critical_vulnerabilities:
     status: unknown
     checked_at: null

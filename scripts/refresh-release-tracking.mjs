@@ -53,14 +53,17 @@ export function updateManifest(source, tagName, checkedAt) {
   const release = /^update_tracking:\n[\s\S]*?^  releases:\n[\s\S]*?(?=^  \S|^\S)/m.exec(source)?.[0];
   const previousStatus = release ? valueIn(release, "status", "    ") : null;
   const previousVersion = release ? valueIn(release, "latest_version", "    ") : null;
+  const previousTag = release ? valueIn(release, "latest_tag", "    ") : null;
   // A successful unchanged check is useful in the workflow log, but must not
   // create a daily metadata-only pull request.
-  if (previousStatus === status && previousVersion === latestVersion) {
+  if (previousStatus === status && previousVersion === latestVersion && previousTag === tagName) {
     return { repository, changed: false, source };
   }
-  const replacement = `$1$2${status}$3\"${checkedAt}\"$4\"${latestVersion}\"`;
+  // latest_tag keeps the tag exactly as GitHub publishes it: the version
+  // follows the recipe's spelling, and only the tag addresses the release page.
+  const replacement = `$1$2${status}$3\"${checkedAt}\"$4\"${latestVersion}\"\n    latest_tag: \"${tagName}\"`;
   const updated = source.replace(
-    /(^update_tracking:\n[\s\S]*?^  releases:\n)(    status: )[^\n]+(\n    checked_at: )[^\n]+(\n    latest_version: )[^\n]+/m,
+    /(^update_tracking:\n[\s\S]*?^  releases:\n)(    status: )[^\n]+(\n    checked_at: )[^\n]+(\n    latest_version: )[^\n]+(?:\n    latest_tag: [^\n]+)?/m,
     replacement,
   );
   return { repository, changed: updated !== source, source: updated };

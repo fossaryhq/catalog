@@ -173,6 +173,7 @@ update_tracking:
     status: current
     checked_at: "2026-11-16T15:52:46Z"
     latest_version: "1.37.5"
+    latest_tag: "1.37.5"
   critical_vulnerabilities:
     status: findings
     checked_at: "2026-11-16T15:52:46Z"

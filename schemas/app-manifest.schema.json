@@ -771,6 +771,14 @@
                 "null"
               ],
               "minLength": 1
+            },
+            "latest_tag": {
+              "description": "The upstream release tag of latest_version, spelled exactly as the release source publishes it (for example v1.2.3 or 1.2.3). It addresses the release page; the version number alone cannot.",
+              "type": [
+                "string",
+                "null"
+              ],
+              "minLength": 1
             }
           }
         },

@@ -86,6 +86,13 @@ no upstream Compose to track. A Trivy configuration scan is not a Docker image
 vulnerability scan. The site presents these values as a stored snapshot and must
 never call them live data.
 
+`releases.latest_version` follows the spelling of `recipe.application_version`,
+so it cannot say whether upstream tags a release `v1.2.3` or `1.2.3`.
+`releases.latest_tag` records the tag exactly as the release source publishes
+it, and the site links to that release only through it; without a tag it links
+to the release list instead of guessing. `scripts/refresh-release-tracking.mjs`
+writes both from the same GitHub answer.
+
 The sources for the automated checks are declared separately in `update_policy`.
 The registry, the image repository, and the upstream Compose baseline must not be
 guessed from the Compose file. `provider: docker_hub` and `provider: ghcr` are

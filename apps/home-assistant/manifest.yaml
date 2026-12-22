@@ -175,6 +175,7 @@ update_tracking:
     status: update_available
     checked_at: "2026-12-17T11:00:19.802Z"
     latest_version: "2026.12.2"
+    latest_tag: "2026.12.2"
   critical_vulnerabilities:
     status: findings
     checked_at: "2026-10-25T15:21:03.910Z"
