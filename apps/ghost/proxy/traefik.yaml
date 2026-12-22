@@ -1,0 +1,14 @@
+http:
+  routers:
+    ghost:
+      rule: Host(`ghost.example.com`)
+      entryPoints:
+        - websecure
+      service: ghost
+      tls:
+        certResolver: letsencrypt
+  services:
+    ghost:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:2368
