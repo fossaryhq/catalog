@@ -146,6 +146,7 @@ update_tracking:
     status: update_available
     checked_at: "2026-11-16T12:50:46.035Z"
     latest_version: "2.8.0"
+    latest_tag: "v2.8.0"
   critical_vulnerabilities:
     status: unknown
     checked_at: null

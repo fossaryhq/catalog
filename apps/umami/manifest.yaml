@@ -133,6 +133,7 @@ update_tracking:
     status: current
     checked_at: "2026-12-20T07:13:51Z"
     latest_version: "3.5.1"
+    latest_tag: "v3.5.1"
   critical_vulnerabilities:
     status: unknown
     checked_at: null

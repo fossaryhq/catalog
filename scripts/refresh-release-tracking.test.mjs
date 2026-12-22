@@ -32,3 +32,24 @@ test("a new upstream release preserves checks of the unchanged recipe", async ()
   assert.equal(repeated.changed, false);
   assert.equal(repeated.source, result.source);
 });
+
+test("the release tag is recorded as GitHub spells it, beside the recipe-style version", async () => {
+  const source = await readFile(new URL("../apps/kavita/manifest.yaml", import.meta.url), "utf8");
+  const withoutTag = source.replace(/\n    latest_tag: [^\n]+/, "");
+  const result = updateManifest(withoutTag, "v99.0.0", "2026-12-22T10:00:00Z");
+  assert.equal(result.changed, true);
+  assert.match(result.source, /    latest_version: "99\.0\.0"\n    latest_tag: "v99\.0\.0"\n/);
+  // A second check replaces the tag line instead of adding another one.
+  const next = updateManifest(result.source, "v99.0.1", "2026-12-23T10:00:00Z");
+  assert.equal((next.source.match(/latest_tag:/g) ?? []).length, 1);
+  assert.match(next.source, /latest_tag: "v99\.0\.1"/);
+});
+
+test("a known release without a recorded tag gains one", async () => {
+  const source = await readFile(new URL("../apps/wakapi/manifest.yaml", import.meta.url), "utf8");
+  const current = /application_version: ([^\n]+)/.exec(source)[1].replace(/['"]/g, "");
+  const withoutTag = source.replace(/\n    latest_tag: [^\n]+/, "");
+  const result = updateManifest(withoutTag, current, "2026-12-22T10:00:00Z");
+  assert.equal(result.changed, true);
+  assert.match(result.source, new RegExp(`latest_tag: "${current.replace(/\./g, "\\.")}"`));
+});
