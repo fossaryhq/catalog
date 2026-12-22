@@ -53,3 +53,11 @@ test("a known release without a recorded tag gains one", async () => {
   assert.equal(result.changed, true);
   assert.match(result.source, new RegExp(`latest_tag: "${current.replace(/\./g, "\\.")}"`));
 });
+
+test("a capital V tag is kept as published, and the version still drops it", async () => {
+  // fossary's catalogctl compares latest_tag with latest_version ignoring one
+  // leading v or V, the same prefix this script strips; the two must agree.
+  const source = await readFile(new URL("../apps/kavita/manifest.yaml", import.meta.url), "utf8");
+  const result = updateManifest(source, "V99.0.0", "2026-12-22T10:00:00Z");
+  assert.match(result.source, /    latest_version: "99\.0\.0"\n    latest_tag: "V99\.0\.0"\n/);
+});

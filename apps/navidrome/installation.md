@@ -39,7 +39,9 @@ sed -i "s|^NAVIDROME_MUSIC_LOCATION=.*|NAVIDROME_MUSIC_LOCATION=/srv/music|" .en
 `NAVIDROME_VERSION` pins the image; `NAVIDROME_PORT` sets the local port;
 `NAVIDROME_MUSIC_LOCATION` is the music directory, mounted read-only;
 `NAVIDROME_DATA_VOLUME` is the volume with the database, artwork, and listening
-history; `NAVIDROME_SCAN_INTERVAL` controls automatic scans;
+history; `NAVIDROME_SCAN_INTERVAL` sets the scan schedule (Navidrome's
+`Scanner.Schedule`: an interval such as `24h` or a cron expression; empty turns
+scheduled scans off);
 `NAVIDROME_LOG_LEVEL` and `NAVIDROME_SESSION_TIMEOUT` cover logging and session
 lifetime; `NAVIDROME_BASE_URL` is only needed when the service is published
 under a subpath; `NAVIDROME_INSIGHTS` controls anonymous usage statistics and is
@@ -170,6 +172,22 @@ docker compose logs --tail=100 navidrome
 
 Database migrations run the first time a new version starts. Larger updates
 sometimes require a full library rescan; the release notes say so when they do.
+
+Coming from 0.64 to 0.65, the recipe needs no changes, but Navidrome itself
+behaves differently in four places:
+
+- Last.fm is no longer a default metadata agent (`Agents` is now
+  `deezer,listenbrainz`). Scrobbling to Last.fm still works; add `lastfm` back
+  through `ND_AGENTS` only if your API key still has metadata access.
+- "Recently added" is ordered by the time a file was scanned, not by its oldest
+  file date. `ND_RECENTLYADDEDBY` (`scan`, `birth`, `modtime`) brings back the
+  old order.
+- The new album grouping, which no longer splits albums mixing M4A or WMA with
+  MP3 or FLAC, applies to new libraries only. An existing library keeps its
+  album IDs; clearing its "Album grouping" override in the library settings
+  regroups it and starts a full rescan.
+- Movement numbers and counts are read from tags only after a full scan of the
+  existing files.
 
 ### Rollback
 
