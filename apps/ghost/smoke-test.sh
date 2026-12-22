@@ -110,7 +110,10 @@ archives=("$backup_dir"/ghost-*.tar)
 test -f "${archives[0]}"
 test "$(stat -c %a "${archives[0]}")" = "600"
 
-sleep 2
+curl --fail --silent --show-error \
+  --retry 20 --retry-all-errors --retry-delay 3 \
+  --connect-timeout 3 --max-time 30 \
+  "${base}/" >/dev/null
 curl --fail --silent --show-error \
   --connect-timeout 3 --max-time 30 \
   -b "$work_dir/cookies" -X DELETE \
