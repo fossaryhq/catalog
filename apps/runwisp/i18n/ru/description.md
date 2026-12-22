@@ -23,8 +23,9 @@ Telegram, по почте, через ntfy, Gotify или webhook. Задачи 
 ### Оценка безопасности
 
 Рецепт публикует RunWisp на `127.0.0.1`, требует пароль, задаёт
-`no-new-privileges` и не выдаёт capabilities, host networking или Docker socket.
-Публичный доступ должен идти через HTTPS reverse proxy.
+`no-new-privileges` и не добавляет capabilities сверх стандартного набора Docker,
+не даёт доступа к сети хоста и к сокету Docker. Публичный доступ открывайте только
+через обратный прокси с HTTPS.
 
 RunWisp по своему назначению выполняет shell-команды. Веб-интерфейс и API
 запускают только задачи, которые уже есть в `runwisp.toml`, но тот, кто может

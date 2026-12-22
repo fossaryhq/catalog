@@ -22,8 +22,8 @@ the file can live in Git and a change is a reviewable diff.
 ### Security assessment
 
 The recipe publishes RunWisp on `127.0.0.1`, requires a password, sets
-`no-new-privileges`, and grants no capabilities, host networking, or Docker
-socket. Public access belongs behind an HTTPS reverse proxy.
+`no-new-privileges`, and adds no capabilities beyond Docker's default set, no
+host networking, and no Docker socket. Public access belongs behind an HTTPS reverse proxy.
 
 RunWisp executes shell commands by design. The web UI and the API start only
 tasks that already exist in `runwisp.toml`, but anyone who can write to

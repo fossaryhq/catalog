@@ -25,7 +25,7 @@ Staff device verification is enabled when `GHOST_STAFF_DEVICE_VERIFICATION=true`
 
 ## Newsletters or password resets are not delivered
 
-The recipe uses `mail__transport: Direct`, which sends mail straight from the container and is frequently blocked by hosting providers or spam filters. Configure an SMTP provider (for example the provider's host, port, user and password through a `compose.override.yaml`) and check the logs for `mail` errors. Bulk newsletters also need a verified sender domain with your mail provider.
+The recipe uses `mail__transport: Direct`, which sends mail straight from the container and is frequently blocked by hosting providers or spam filters. Configure an SMTP provider (for example the provider's host, port, user and password through a `compose.override.yaml`) and check the logs for `mail` errors. Newsletters do not go through SMTP at all: Ghost sends bulk email only through Mailgun, whose domain and API key are entered in the email newsletter settings of Ghost Admin.
 
 ## Database container restarts or reports authentication errors
 
