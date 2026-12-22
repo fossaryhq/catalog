@@ -94,17 +94,26 @@ recipe:
   installation: installation.md
   troubleshooting: troubleshooting.md
   supported_docker_compose: ">=2.24.0"
-  application_version: v0.64.2
+  application_version: v0.65.0
   images:
     - name: deluan/navidrome
       tag_source: env
-  tested_at: "2026-10-09"
+  tested_at: "2026-12-22"
   tested_architectures:
     amd64: passed
     arm64: not_tested
     armv7: not_tested
   smoke_test: full
   check_history:
+    - tested_at: "2026-12-22"
+      application_version: v0.65.0
+      recipe_version: 2
+      tested_architectures:
+        amd64: passed
+        arm64: not_tested
+        armv7: not_tested
+      smoke_test: full
+      restore_tested: true
     - tested_at: "2026-10-09"
       application_version: v0.64.2
       recipe_version: 2
@@ -143,7 +152,7 @@ recipe:
       restore_tested: true
   license: MIT
   smoke_test_limitations:
-    - The application smoke test, including backup and restore, passed on amd64 on 2026-10-09. arm64 and armv7 were not tested in this run.
+    - The application smoke test, including backup and restore, passed on amd64 on 2026-12-22. arm64 and armv7 were not tested in this run.
     - The smoke test starts the server and checks the API, but it does not scan a library or verify transcoding.
 
 security:
@@ -164,21 +173,21 @@ security:
 upstream:
   release_source: github
   repository: navidrome/navidrome
-  last_release_at: "2026-09-12"
-  last_checked_at: "2026-09-21T06:51:50Z"
-  stars: 23698
-  stars_checked_at: "2026-09-21T06:51:50Z"
-  releases_last_year: 13
-  releases_checked_at: "2026-09-21T06:51:50Z"
+  last_release_at: "2026-11-29"
+  last_checked_at: "2026-12-22T18:10:40Z"
+  stars: 25483
+  stars_checked_at: "2026-12-22T18:10:40Z"
+  releases_last_year: 14
+  releases_checked_at: "2026-12-22T18:10:40Z"
 
 update_tracking:
   releases:
-    status: update_available
-    checked_at: "2026-12-17T11:00:19.802Z"
+    status: current
+    checked_at: "2026-12-22T18:10:40Z"
     latest_version: "v0.65.0"
   critical_vulnerabilities:
     status: no_findings
-    checked_at: "2026-10-09T13:58:51Z"
+    checked_at: "2026-12-22T18:10:40Z"
     critical_count: 0
     scanner: trivy
     ids: []
@@ -190,7 +199,7 @@ update_tracking:
     checked_at: null
   outdated_images:
     status: current
-    checked_at: "2026-10-09T13:58:51Z"
+    checked_at: "2026-12-22T18:10:40Z"
     images: []
 update_policy:
   images:
