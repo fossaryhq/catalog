@@ -110,6 +110,9 @@ archives=("$backup_dir"/ghost-*.tar)
 test -f "${archives[0]}"
 test "$(stat -c %a "${archives[0]}")" = "600"
 
+# The ephemeral host port can change when backup.sh restarts the container.
+published="$("${compose[@]}" port ghost 2368)"
+base="http://${published}"
 curl --fail --silent --show-error \
   --retry 20 --retry-all-errors --retry-delay 3 \
   --connect-timeout 3 --max-time 30 \
