@@ -36,7 +36,6 @@ license:
 localization:
   ui_languages:
     - en
-    - ru
   docs_languages:
     - en
 clients:
@@ -115,7 +114,7 @@ security:
   known_risks:
     - Until the owner account is created, any visitor who reaches /ghost can complete setup and take over the site; finish setup through the SSH tunnel before publishing the proxy.
     - Staff device verification is disabled by default because no mail server is configured; enable it after configuring SMTP. Email two-factor authentication and staff invitations also need working mail.
-    - Mail transport is set to Direct, which attempts delivery from the container and is often blocked or marked as spam. Newsletters need a bulk email provider and SMTP credentials configured outside this recipe.
+    - Mail transport is set to Direct, which attempts delivery from the container and is often blocked or marked as spam. Newsletters are sent only through Mailgun, configured in Ghost Admin; SMTP covers transactional mail only.
     - Anyone who can read .env can read both database passwords and control the database; keep the file mode 600 and out of Git.
     - The database and content volumes hold all posts, members and uploaded files; backups are not end-to-end encrypted.
     - Ghost is exposed as a public publishing site and membership portal; review member signups, comments and paid membership settings before publishing.

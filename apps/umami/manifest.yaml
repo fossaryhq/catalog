@@ -74,7 +74,7 @@ operations:
   update_complexity: manual_steps
 recipe:
   id: umami-compose
-  version: 1
+  version: 2
   compose_file: compose.yaml
   env_example: .env.example
   installation: installation.md
@@ -86,12 +86,20 @@ recipe:
       tag_source: env
     - name: postgres
       tag_source: pinned
-  tested_at: "2026-12-20"
+  tested_at: "2026-12-22"
   tested_architectures:
     amd64: passed
     arm64: not_tested
   smoke_test: full
   check_history:
+    - tested_at: "2026-12-22"
+      application_version: 3.5.1
+      recipe_version: 2
+      tested_architectures:
+        amd64: passed
+        arm64: not_tested
+      smoke_test: full
+      restore_tested: true
     - tested_at: "2026-12-20"
       application_version: 3.5.1
       recipe_version: 1
@@ -102,7 +110,7 @@ recipe:
       restore_tested: true
   license: MIT
   smoke_test_limitations:
-    - The recipe smoke test covers the heartbeat, the sign-in page, API sign-in as the seeded administrator, website creation, tracker script delivery, and backup/restore of the PostgreSQL contents on amd64. arm64 was not tested.
+    - The recipe smoke test covers the heartbeat, the sign-in page, API sign-in as the seeded administrator with the required password change reported, website creation, tracker script delivery, and backup/restore of the PostgreSQL contents on amd64. arm64 was not tested.
     - Two-factor enrolment, HTTPS proxies, tracker ingestion from real websites, and cross-version migrations are not covered.
 security:
   public_exposure: supported
@@ -161,5 +169,5 @@ content:
   logo: assets/logo.svg
   screenshots:
     - file: assets/overview.webp
-      alt: Umami dashboard in the light theme with visitor, visit and view statistics and a thirty-day chart for a tracked link
+      alt: Umami website overview in the light theme with seven days of visitors, visits, views, bounce rate and visit duration above a daily chart
   updated_at: "2026-12-20"

@@ -20,7 +20,7 @@ Put the three different generated values in `APP_SECRET`, `TWO_FACTOR_ENCRYPTION
 | `UMAMI_VERSION` | Exact application tag, initially `3.5.1`, without `v`. |
 | `UMAMI_PORT` | Loopback host port, default `3000`. |
 | `APP_SECRET` | Random session secret; keep it with the backup. Changing it ends all sessions. |
-| `TWO_FACTOR_ENCRYPTION_KEY` | Random key encrypting TOTP secrets; required when two-factor authentication is enabled. Losing it locks out users with 2FA enabled. |
+| `TWO_FACTOR_ENCRYPTION_KEY` | Key encrypting TOTP secrets: exactly 64 hex digits, as `openssl rand -hex 32` prints them. With any other value Umami refuses to enable two-factor authentication. Losing it locks out users with 2FA enabled. |
 | `UMAMI_DB_PASSWORD` | PostgreSQL password, alphanumeric only: `openssl rand -hex 32`. |
 | `UMAMI_DB_NAME`, `UMAMI_DB_USER` | Database and role names; change only before the first start. |
 | `UMAMI_DB_VOLUME` | Docker volume holding PostgreSQL data. |
