@@ -27,6 +27,8 @@ the web player. To read the same library on your phone, connect a Subsonic
 client over HTTPS. Keep a separate backup of the music files as well as the
 Navidrome data volume: playlists and listening history live in that volume.
 
+To bring over your playlists, follow the [Yandex Music to Navidrome migration guide](/guides/yandex-music-to-navidrome).
+
 <!-- coverage:security-assessment -->
 
 ### Security assessment
