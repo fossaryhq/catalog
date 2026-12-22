@@ -1,0 +1,3 @@
+linkding logo is a trademark of Sascha Ißbrücker and the linkding project; shown only to identify the application, no endorsement is implied.
+Drawn by Fossary after the official mark bookmarks/static/logo.svg at tag v1.47.0 (https://github.com/sissbruecker/linkding/blob/v1.47.0/bookmarks/static/logo.svg), using the normalized single-path form from selfh.st icons svg/linkding.svg at commit 545792f03a5f51876e76a5aef6339da083e6bc7d (https://github.com/selfhst/icons, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+Changes: removed the tool-specific data attribute; kept the official indigo (#5856e0) circle and white link mark.

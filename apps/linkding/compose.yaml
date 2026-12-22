@@ -1,0 +1,29 @@
+name: linkding
+
+services:
+  linkding:
+    image: sissbruecker/linkding:${LINKDING_VERSION:-1.47.0}
+    restart: unless-stopped
+    init: true
+    ports:
+      - "127.0.0.1:${LINKDING_PORT:-9090}:9090"
+    environment:
+      LD_SUPERUSER_NAME: ${LINKDING_SUPERUSER_NAME:-admin}
+      LD_SUPERUSER_PASSWORD: ${LINKDING_SUPERUSER_PASSWORD:?Set LINKDING_SUPERUSER_PASSWORD}
+      LD_CSRF_TRUSTED_ORIGINS: ${LINKDING_PUBLIC_URL:-http://localhost:9090}
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      - linkding-data:/etc/linkding/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -fsS http://127.0.0.1:9090/health | grep -Eq '\"status\":[[:space:]]*\"healthy\"'"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+      start_period: 60s
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+
+volumes:
+  linkding-data:
+    name: ${LINKDING_DATA_VOLUME:-linkding-data}

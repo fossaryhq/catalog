@@ -1,0 +1,164 @@
+schema_version: 6
+publication_status: published
+slug: linkding
+name: linkding
+tagline: Minimal self-hosted bookmark manager
+summary: linkding is a self-hosted bookmark manager built around fast search, tags, notes, a REST API and an official browser extension. This recipe runs the official image with SQLite in one named volume, a loopback-only port, an account created from the environment, no public registration, and backup and restore scripts.
+status: active
+editorial_status: experimental
+links:
+  website: https://linkding.link/
+  source: https://github.com/sissbruecker/linkding
+  documentation: https://linkding.link/installation/
+  issues: https://github.com/sissbruecker/linkding/issues
+classification:
+  categories:
+  - Bookmarks and archiving
+  tags:
+  - bookmarks
+  - tags
+  - read-later
+  - browser-extension
+  implementation_languages:
+  - Python
+  alternatives_to:
+  - Raindrop.io
+license:
+  spdx: MIT
+  kind: open_source
+  restrictions: []
+  notes: linkding and this recipe are MIT licensed, and the self-hosted build contains no paid tier. The optional HTML-snapshot feature needs the separate latest-plus image variant, which this recipe does not use. See assets/NOTICE for the logo source and copyright.
+localization:
+  ui_languages:
+  - en
+  docs_languages:
+  - en
+clients:
+  web: true
+  android: false
+  ios: false
+  desktop: false
+auth:
+  oidc: native
+  saml: none
+  two_factor: none
+  proxy_header: true
+requirements:
+  architectures:
+  - amd64
+  - arm64
+  - armv7
+  min_cpu_cores: 1
+  min_ram_mb: 256
+  recommended_ram_mb: 512
+  min_disk_gb: 2
+  gpu:
+    required: false
+    supported: false
+  database: sqlite
+  dependencies: []
+operations:
+  install_difficulty: 2
+  installation_levels:
+    home: supported
+    vps: supported
+    reliable: unsupported
+  maintenance_difficulty: 2
+  backup_supported: true
+  restore_tested: true
+  healthcheck: true
+  reverse_proxy_required: false
+  update_complexity: in_place
+recipe:
+  id: linkding-compose
+  version: 1
+  compose_file: compose.yaml
+  env_example: .env.example
+  installation: installation.md
+  troubleshooting: troubleshooting.md
+  supported_docker_compose: '>=2.24.0'
+  application_version: 1.47.0
+  images:
+  - name: sissbruecker/linkding
+    tag_source: env
+  - name: alpine
+    tag_source: pinned
+  tested_at: '2026-12-22'
+  tested_architectures:
+    amd64: passed
+    arm64: not_tested
+    armv7: not_tested
+  smoke_test: full
+  check_history:
+  - tested_at: '2026-12-22'
+    application_version: 1.47.0
+    recipe_version: 1
+    tested_architectures:
+      amd64: passed
+      arm64: not_tested
+      armv7: not_tested
+    smoke_test: full
+    restore_tested: true
+  license: MIT
+  smoke_test_limitations:
+  - Health, the environment-created administrator, API-token access, enforcement of the trusted browser origin on the login form, a refused wrong password, backup archive permissions, volume removal and restore passed on amd64; arm64 and armv7 were not tested.
+  - OIDC, authentication-proxy login, PostgreSQL, the browser extension, HTTPS reverse proxies, imports and exports, and the latest-plus snapshot image were not exercised.
+security:
+  public_exposure: supported
+  default_bind: localhost
+  privileged: false
+  host_network: false
+  docker_socket: false
+  known_risks:
+  - The administrator password is read from LINKDING_SUPERUSER_PASSWORD in .env and is visible to anyone who can run docker inspect on the container or read the file. It only creates the first account, so change it in the web interface and keep .env private; there is no default account and no public registration, but any later account is created by an administrator.
+  - LINKDING_PUBLIC_URL is passed to linkding as the trusted origin for form posts, which behind an HTTPS proxy is what lets the login form work at all. If it does not match the address people open, login and every other form answer 403; do not add origins you do not control.
+  - The SQLite database, favicons, previews and backups hold every bookmark, note and API token, and a private bookmark list can reveal reading habits. They are not encrypted; encrypt off-server backups and restrict access to the host and volume.
+  - Saving a bookmark makes the server fetch that page for its title, description and preview image, and favicons are requested from a Google service when a user turns them on. linkding refuses internal-network addresses unless LD_ALLOWED_INTERNAL_HOSTS is set, which this recipe leaves unset.
+  - OIDC, authentication-proxy login, PostgreSQL and the browser extension exist upstream but are not configured here. An authentication proxy may only be enabled behind a reverse proxy that strips the user header from client requests, and linkding has no built-in two-factor authentication.
+  assessment:
+    status: warnings
+    assessed_at: '2026-12-22'
+upstream:
+  release_source: github
+  repository: sissbruecker/linkding
+  last_release_at: '2026-09-13'
+  last_checked_at: '2026-12-22T22:19:00Z'
+  stars: 11552
+  stars_checked_at: '2026-12-22T22:19:00Z'
+  releases_last_year: 5
+  releases_checked_at: '2026-12-22T22:19:00Z'
+update_tracking:
+  releases:
+    status: current
+    checked_at: '2026-12-22T22:19:00Z'
+    latest_version: '1.47.0'
+    latest_tag: 'v1.47.0'
+  critical_vulnerabilities:
+    status: unknown
+    checked_at: null
+    critical_count: null
+    scanner: null
+    ids: []
+  breaking_updates:
+    status: unknown
+    checked_at: null
+  compose_changes:
+    status: not_tracked
+    checked_at: null
+  outdated_images:
+    status: unknown
+    checked_at: null
+    images: []
+update_policy:
+  images:
+  - image: sissbruecker/linkding
+    provider: docker_hub
+    repository: sissbruecker/linkding
+  compose: null
+content:
+  description: description.md
+  logo: assets/logo.svg
+  screenshots:
+  - file: assets/bookmarks.webp
+    alt: linkding bookmark list in light mode with tags, favicons and preview images of saved documentation pages
+  updated_at: '2026-12-22'
