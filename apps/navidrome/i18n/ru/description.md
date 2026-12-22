@@ -17,6 +17,8 @@ play:Sub на iOS и Feishin на десктопе. Сервер написан 
 > (`NAVIDROME_INSIGHTS=false`). Включить её можно одной переменной, если хотите
 > поддержать проект данными.
 
+Чтобы перенести плейлисты, воспользуйтесь [гайдом по переносу из Яндекс Музыки в Navidrome](/ru/guides/yandex-music-to-navidrome).
+
 <!-- coverage:security-assessment -->
 
 ### Оценка безопасности
