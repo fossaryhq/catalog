@@ -1,0 +1,167 @@
+schema_version: 6
+publication_status: published
+slug: ghost
+name: Ghost
+tagline: Publishing and newsletters on your own server
+summary: >-
+  Ghost is a self-hosted publishing platform for blogs, newsletters and memberships.
+  Write in the visual editor, publish on your own domain, send newsletters and manage
+  free or paid members. This recipe runs the official Ghost 6.85.0 image with MySQL 8.
+status: active
+editorial_status: experimental
+links:
+  website: https://ghost.org/
+  source: https://github.com/TryGhost/Ghost
+  documentation: https://docs.ghost.org/
+  issues: https://github.com/TryGhost/Ghost/issues
+classification:
+  categories:
+    - Publishing
+  tags:
+    - cms
+    - blog
+    - newsletter
+    - publishing
+  implementation_languages:
+    - JavaScript
+    - TypeScript
+  alternatives_to:
+    - Substack
+    - WordPress
+license:
+  spdx: MIT
+  kind: open_source
+  restrictions: []
+  notes: Ghost is MIT licensed, including the self-hosted Admin, themes and API this recipe deploys. Ghost(Pro) managed hosting and optional hosted services such as bulk email and analytics are separate paid products and are not used. The recipe is MIT licensed. See assets/NOTICE for the logo source and copyright.
+localization:
+  ui_languages:
+    - en
+    - ru
+  docs_languages:
+    - en
+clients:
+  web: true
+  android: false
+  ios: false
+  desktop: false
+auth:
+  oidc: none
+  saml: none
+  two_factor: native
+  proxy_header: false
+requirements:
+  architectures:
+    - amd64
+    - arm64
+  min_cpu_cores: 1
+  min_ram_mb: 1024
+  recommended_ram_mb: 2048
+  min_disk_gb: 5
+  gpu:
+    required: false
+    supported: false
+  database: mysql
+  dependencies: []
+operations:
+  install_difficulty: 3
+  installation_levels:
+    home: supported
+    vps: supported
+    reliable: unsupported
+  maintenance_difficulty: 3
+  backup_supported: true
+  restore_tested: true
+  healthcheck: true
+  reverse_proxy_required: false
+  update_complexity: staged_migration
+recipe:
+  id: ghost-compose
+  version: 1
+  compose_file: compose.yaml
+  env_example: .env.example
+  installation: installation.md
+  troubleshooting: troubleshooting.md
+  supported_docker_compose: ">=2.24.0"
+  application_version: 6.85.0
+  images:
+    - name: ghost
+      tag_source: env
+    - name: mysql
+      tag_source: pinned
+  tested_at: "2026-12-22"
+  tested_architectures:
+    amd64: passed
+    arm64: not_tested
+  smoke_test: full
+  check_history:
+    - tested_at: "2026-12-22"
+      application_version: 6.85.0
+      recipe_version: 1
+      tested_architectures:
+        amd64: passed
+        arm64: not_tested
+      smoke_test: full
+      restore_tested: true
+  license: MIT
+  smoke_test_limitations:
+    - The recipe smoke test on amd64 covers the HTTP readiness check, owner setup, Admin API sign-in with device verification disabled, creating and publishing a post, public page rendering, and backup and restore of MySQL and the Ghost content volume. arm64 was not tested.
+    - SMTP delivery, newsletters, memberships, paid subscriptions, email two-factor authentication, HTTPS proxies and cross-version upgrades are not covered.
+security:
+  public_exposure: supported
+  default_bind: localhost
+  privileged: false
+  host_network: false
+  docker_socket: false
+  known_risks:
+    - Until the owner account is created, any visitor who reaches /ghost can complete setup and take over the site; finish setup through the SSH tunnel before publishing the proxy.
+    - Staff device verification is disabled by default because no mail server is configured; enable it after configuring SMTP. Email two-factor authentication and staff invitations also need working mail.
+    - Mail transport is set to Direct, which attempts delivery from the container and is often blocked or marked as spam. Newsletters need a bulk email provider and SMTP credentials configured outside this recipe.
+    - Anyone who can read .env can read both database passwords and control the database; keep the file mode 600 and out of Git.
+    - The database and content volumes hold all posts, members and uploaded files; backups are not end-to-end encrypted.
+    - Ghost is exposed as a public publishing site and membership portal; review member signups, comments and paid membership settings before publishing.
+  assessment:
+    status: warnings
+    assessed_at: "2026-12-22"
+upstream:
+  release_source: github
+  repository: TryGhost/Ghost
+  last_release_at: "2026-12-18"
+  last_checked_at: "2026-12-22T02:08:32Z"
+  stars: 56074
+  stars_checked_at: "2026-12-22T02:08:32Z"
+  releases_last_year: 100
+  releases_checked_at: "2026-12-22T02:08:32Z"
+update_tracking:
+  releases:
+    status: current
+    checked_at: "2026-12-22T02:08:32Z"
+    latest_version: "6.85.0"
+  critical_vulnerabilities:
+    status: unknown
+    checked_at: null
+    critical_count: null
+    scanner: null
+    ids: []
+  breaking_updates:
+    status: unknown
+    checked_at: null
+  compose_changes:
+    status: not_tracked
+    checked_at: null
+  outdated_images:
+    status: unknown
+    checked_at: null
+    images: []
+update_policy:
+  images:
+    - image: ghost
+      provider: docker_hub
+      repository: library/ghost
+  compose: null
+content:
+  description: description.md
+  logo: assets/logo.svg
+  screenshots:
+    - file: assets/overview.webp
+      alt: Ghost homepage in the light theme with a newsletter signup and two recent posts from a demo publication
+  updated_at: "2026-12-22"

@@ -1,0 +1,73 @@
+name: ghost
+
+services:
+  ghost:
+    image: ghost:${GHOST_VERSION:-6.85.0}
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${GHOST_PORT:-2368}:2368"
+    environment:
+      NODE_ENV: production
+      # Публичный адрес сайта: нужен для ссылок, API и входа в админку.
+      # Public site URL: used for links, API and admin sign-in.
+      url: ${GHOST_URL:-http://localhost:2368}
+      database__client: mysql
+      database__connection__host: db
+      database__connection__user: ${GHOST_DB_USER:-ghost}
+      database__connection__password: ${GHOST_DB_PASSWORD:?Set GHOST_DB_PASSWORD in .env}
+      database__connection__database: ${GHOST_DB_NAME:-ghost}
+      # Без почты проверка нового устройства блокирует вход; включите после настройки SMTP.
+      # Without mail, new-device verification blocks sign-in; enable it after configuring SMTP.
+      security__staffDeviceVerification: ${GHOST_STAFF_DEVICE_VERIFICATION:-false}
+      mail__transport: Direct
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      - ghost-content:/var/lib/ghost/content
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - "fetch('http://127.0.0.1:2368/').then((r) => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"
+      interval: 15s
+      timeout: 5s
+      retries: 20
+      start_period: 120s
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 60s
+
+  db:
+    image: mysql:8.0.46
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${GHOST_DB_NAME:-ghost}
+      MYSQL_USER: ${GHOST_DB_USER:-ghost}
+      MYSQL_PASSWORD: ${GHOST_DB_PASSWORD:?Set GHOST_DB_PASSWORD in .env}
+      MYSQL_ROOT_PASSWORD: ${GHOST_DB_ROOT_PASSWORD:?Set GHOST_DB_ROOT_PASSWORD in .env}
+      TZ: ${TZ:-Etc/UTC}
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ghost-database:/var/lib/mysql
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysqladmin ping -h 127.0.0.1 -u\"$$MYSQL_USER\" --silent"
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 60s
+
+volumes:
+  ghost-database:
+    name: ${GHOST_DB_VOLUME:-ghost-database}
+  ghost-content:
+    name: ${GHOST_CONTENT_VOLUME:-ghost-content}
