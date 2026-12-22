@@ -16,9 +16,10 @@ services:
       # openssl rand -hex 32; без APP_SECRET сессии срываются после каждого перезапуска.
       # openssl rand -hex 32; without APP_SECRET sessions break on every restart.
       APP_SECRET: ${APP_SECRET:?Set APP_SECRET in .env}
-      # Нужен только при включённой двухфакторной аутентификации (TOTP).
-      # Required only when two-factor authentication (TOTP) is enabled.
-      # openssl rand -hex 32
+      # Шифрует секреты TOTP; ровно 64 hex-символа: openssl rand -hex 32.
+      # Рецепт требует его заранее, чтобы 2FA можно было включить без пересоздания.
+      # Encrypts TOTP secrets; exactly 64 hex digits: openssl rand -hex 32.
+      # The recipe asks for it up front so 2FA can be enabled without a redeploy.
       TWO_FACTOR_ENCRYPTION_KEY: ${TWO_FACTOR_ENCRYPTION_KEY:?Set TWO_FACTOR_ENCRYPTION_KEY in .env}
       TZ: ${TZ:-Etc/UTC}
     healthcheck:
@@ -32,7 +33,7 @@ services:
     stop_grace_period: 60s
 
   db:
-    image: postgres:16-alpine
+    image: postgres:16.16-alpine
     restart: unless-stopped
     environment:
       POSTGRES_DB: ${UMAMI_DB_NAME:-umami}

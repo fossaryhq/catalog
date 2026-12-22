@@ -1,7 +1,8 @@
-overview.webp — English overview of a running RunWisp 1.14.0 instance using the
-official `runwisp demo` dataset from the runwisp/runwisp:1.14.0 image,
-supplied in public PR #82 by the RunWisp maintainer on 2026-12-17. Only demo
-tasks, demo run history and demo system-resource values appear; no real
-customer data, file paths or secrets are shown. Fossary watermark in a
-separate footer. Source:
-https://github.com/runwisp/runwisp/tree/v1.14.0
+overview.webp — English overview of RunWisp 1.14.0 in the light theme, captured
+by Fossary on 2026-12-22 from a local instance of this recipe with
+`npm run capture -- runwisp` (scripts/capture/apps/runwisp.mjs in the
+integration repository). The tasks and run history are the vendor's own demo
+dataset, written by `runwisp demo --seed-only` from the runwisp/runwisp:1.14.0
+image; the CPU and memory figures are those of the capture host. No customer
+data, file paths or secrets appear. Fossary watermark in a separate footer.
+Source: https://github.com/runwisp/runwisp/tree/v1.14.0

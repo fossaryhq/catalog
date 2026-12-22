@@ -1,9 +1,9 @@
-overview.webp — English Umami dashboard (link overview, light theme) from the
-official Umami documentation repository, captured by the vendor for their
-docs: https://github.com/umami-software/docs/blob/e37a813b3aa4525a8e17bd7d3f8554312ed555eb/public/images/docs/link-overview.png
-© Umami Software, Inc. The application depicted is MIT licensed
-(umami-software/umami); the documentation repository carries no separate
-license file, so the frame is shown with attribution to identify the
-application. It shows the vendor's own example data (example.com/newsletter);
-no personal data, credentials or secrets appear. Resized to 1280px wide and
-cropped to the statistics chart; Fossary watermark in a separate footer.
+overview.webp — English Umami 3.5.1 dashboard (website overview, light theme,
+last seven days), captured by Fossary from a local instance of this recipe with
+`npm run capture -- umami` (scripts/capture/apps/umami.mjs in the integration
+repository) on 2026-12-22. The statistics are two weeks of demo page views of
+fossary.com sent through Umami's public ingestion API (`/api/send`) with
+ordinary browser user agents, addresses from the RFC 5737 documentation ranges
+and a forwarded country; no real visitor, personal data, credential or secret
+appears. The application depicted is MIT licensed (umami-software/umami).
+Fossary watermark in a separate footer.

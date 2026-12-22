@@ -7,7 +7,8 @@ backup_dir="$(mktemp -d)"
 
 export UMAMI_PORT=0
 export APP_SECRET="SmokeSecret${project//[^A-Za-z0-9]/}"
-export TWO_FACTOR_ENCRYPTION_KEY="SmokeTwoFactor${project//[^A-Za-z0-9]/}"
+# Umami accepts only 64 hex digits here; anything else leaves 2FA unavailable.
+export TWO_FACTOR_ENCRYPTION_KEY="$(openssl rand -hex 32)"
 export UMAMI_DB_PASSWORD="SmokePostgres${project//[^A-Za-z0-9]/}"
 export UMAMI_DB_VOLUME="${project}-database"
 export COMPOSE_PROJECT_NAME="$project"
@@ -61,7 +62,7 @@ token="$(curl --fail --silent --show-error \
   -H 'Content-Type: application/json' \
   --data '{"username":"admin","password":"umami"}' \
   "${base}/api/auth/login" \
-  | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d.get("token"), d; print(d["token"])')"
+  | python3 -c 'import json,sys; d=json.load(sys.stdin); assert d.get("token"), d; assert d.get("user", {}).get("passwordChangeRequired") is True, d; print(d["token"])')"
 
 # A website record is created through the same API the dashboard uses.
 website_id="$(curl --fail --silent --show-error \
