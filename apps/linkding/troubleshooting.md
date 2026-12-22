@@ -1,14 +1,14 @@
 ## Container does not become healthy
 
-Run `docker compose ps --all`, `docker compose logs --tail=200 linkding` and `docker compose config --quiet`. Check the exact image tag, free disk space, and that `.env` sets `LINKDING_SUPERUSER_PASSWORD`; Compose refuses to start when it is empty. The health endpoint is `/health` and answers `{"version": "1.47.0", "status": "healthy"}`; the first start can take a minute while migrations run. Use the named volume for `/etc/linkding/data` rather than a host directory with incompatible ownership.
+Run `docker compose ps --all`, `docker compose logs --tail=200 linkding` and `docker compose config --quiet`. Check the exact image tag, free disk space, and that `.env` sets `LINKDING_SUPERUSER_PASSWORD`; Compose refuses to start when it is empty. The health endpoint is `/health` and answers `{"version": "1.47.0", "status": "healthy"}`; the first start can take a minute while migrations run.
 
 ## Login or any form answers 403
 
-linkding checks the origin of every form post. Set `LINKDING_PUBLIC_URL` to the exact address in the browser bar (scheme, host and non-default port, no trailing path), recreate with `docker compose up -d --wait --wait-timeout 300`, and make sure the proxy forwards `Host` and `X-Forwarded-Proto`. Once a proxy is in place, open the HTTPS address rather than the loopback one.
+linkding checks the origin of every form post. Set `LINKDING_PUBLIC_URL` to the exact address in the browser bar (scheme, host and non-default port, no trailing path), recreate with `docker compose up -d --wait --wait-timeout 300`. linkding accepts a form post when its Origin matches the Host it was sent to, or when it is listed in `LINKDING_PUBLIC_URL`; a reverse proxy that rewrites `Host` therefore needs the second. Once a proxy is in place, open the HTTPS address rather than the loopback one.
 
 ## The administrator password does not work
 
-`LINKDING_SUPERUSER_PASSWORD` creates the first account only; once the account exists, changing `.env` changes nothing. Reset the password from the command line:
+`LINKDING_SUPERUSER_PASSWORD` is used only while no user with `LINKDING_SUPERUSER_NAME` exists, checked at every start; once the account exists, changing the password in `.env` changes nothing. Reset the password from the command line:
 
 ```bash
 docker compose exec linkding python manage.py changepassword admin

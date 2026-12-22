@@ -20,7 +20,7 @@ openssl rand -hex 24        # put the result in LINKDING_SUPERUSER_PASSWORD
 | `LINKDING_PORT` | Loopback host port, default `9090`. |
 | `LINKDING_PUBLIC_URL` | Address people open in the browser, for example `https://links.example.com`. linkding trusts it for form posts; a mismatch makes login answer 403. |
 | `LINKDING_SUPERUSER_NAME` | Username of the first administrator, default `admin`. |
-| `LINKDING_SUPERUSER_PASSWORD` | Required. Password of the first administrator; used only while that account does not exist yet. |
+| `LINKDING_SUPERUSER_PASSWORD` | Required. Password of the first administrator, used only when no user with that name exists; this is checked at every start. |
 | `LINKDING_DATA_VOLUME` | Named volume holding the SQLite database, favicons, previews and the session signing key. |
 | `TZ` | IANA time zone for the container, default `Etc/UTC`. |
 | `LINKDING_BACKUP_DIR` | Optional absolute backup directory; empty uses `backups/` beside the recipe. |
@@ -36,7 +36,7 @@ docker compose up -d --wait --wait-timeout 300
 curl --fail http://127.0.0.1:9090/health
 ```
 
-The health endpoint answers `{"version": "1.47.0", "status": "healthy"}`. From another computer, first run `ssh -L 9090:127.0.0.1:9090 user@server`, open `http://localhost:9090/` and sign in with the name and password from `.env`; with `LINKDING_PUBLIC_URL` left at `http://localhost:9090` the tunnel works as is. There is no default account and no public registration. Change the password under **Settings → General → Change password** and then treat the value in `.env` as stale: it is ignored once the account exists.
+The health endpoint answers `{"version": "1.47.0", "status": "healthy"}`. From another computer, first run `ssh -L 9090:127.0.0.1:9090 user@server`, open `http://localhost:9090/` and sign in with the name and password from `.env`; with `LINKDING_PUBLIC_URL` left at `http://localhost:9090` the tunnel works as is. There is no default account and no public registration. Change the password under **Settings → General → Change password**; the value in `.env` is then ignored, but linkding re-checks the user name at every start, so do not rename or delete that user without also changing `LINKDING_SUPERUSER_NAME`, or the next restart creates `admin` again with the old password.
 
 Add more people in the admin area (`/admin` → **Users**), or from the command line:
 

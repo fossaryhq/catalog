@@ -110,10 +110,10 @@ security:
   host_network: false
   docker_socket: false
   known_risks:
-  - The administrator password is read from LINKDING_SUPERUSER_PASSWORD in .env and is visible to anyone who can run docker inspect on the container or read the file. It only creates the first account, so change it in the web interface and keep .env private; there is no default account and no public registration, but any later account is created by an administrator.
-  - LINKDING_PUBLIC_URL is passed to linkding as the trusted origin for form posts, which behind an HTTPS proxy is what lets the login form work at all. If it does not match the address people open, login and every other form answer 403; do not add origins you do not control.
+  - The administrator password is read from LINKDING_SUPERUSER_PASSWORD in .env and is visible to anyone who can run docker inspect on the container or read the file. linkding checks that user at every start and creates it only if it is missing, so renaming the user in .env, or deleting the original one, makes the next restart create an account again with the password from .env. Change the password in the web interface and keep .env private; there is no default account and no public registration, and any later account is created by an administrator.
+  - LINKDING_PUBLIC_URL is passed to linkding as a trusted origin for form posts, in addition to requests whose Origin matches their Host. Behind an HTTPS proxy that rewrites the Host header it is what lets the login form work at all; if it does not match the address people open, login and other forms can answer 403. Do not add origins you do not control.
   - The SQLite database, favicons, previews and backups hold every bookmark, note and API token, and a private bookmark list can reveal reading habits. They are not encrypted; encrypt off-server backups and restrict access to the host and volume.
-  - Saving a bookmark makes the server fetch that page for its title, description and preview image, and favicons are requested from a Google service when a user turns them on. linkding refuses internal-network addresses unless LD_ALLOWED_INTERNAL_HOSTS is set, which this recipe leaves unset.
+  - Saving a bookmark makes the server fetch that page for its title, description and preview image, and favicons are requested from a Google service when a user turns them on. Each user can also enable the Internet Archive integration, which is off by default and sends the URL of every new bookmark to archive.org. linkding refuses internal-network addresses unless LD_ALLOWED_INTERNAL_HOSTS is set, which this recipe leaves unset.
   - OIDC, authentication-proxy login, PostgreSQL and the browser extension exist upstream but are not configured here. An authentication proxy may only be enabled behind a reverse proxy that strips the user header from client requests, and linkding has no built-in two-factor authentication.
   assessment:
     status: warnings
@@ -134,11 +134,23 @@ update_tracking:
     latest_version: '1.47.0'
     latest_tag: 'v1.47.0'
   critical_vulnerabilities:
-    status: unknown
-    checked_at: null
-    critical_count: null
-    scanner: null
-    ids: []
+    status: findings
+    checked_at: '2026-12-22T23:10:00Z'
+    critical_count: 12
+    scanner: trivy
+    ids:
+    - CVE-2026-102268
+    - CVE-2026-111497
+    - CVE-2026-13221
+    - CVE-2026-132092
+    - CVE-2026-139281
+    - CVE-2026-143060
+    - CVE-2026-144304
+    - CVE-2026-42496
+    - CVE-2026-8376
+    - CVE-2026-98432
+    - CVE-2026-99083
+    - CVE-2026-99362
   breaking_updates:
     status: unknown
     checked_at: null
