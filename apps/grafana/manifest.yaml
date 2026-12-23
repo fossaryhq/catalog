@@ -1,0 +1,166 @@
+schema_version: 6
+publication_status: published
+slug: grafana
+name: Grafana
+tagline: Dashboards and alerts for your own metrics
+summary: Grafana is a self-hosted dashboard and visualization server for metrics and logs from sources such as Prometheus, Loki and SQL databases. This recipe runs the official grafana/grafana:13.4.1 image with embedded SQLite in one named volume, a loopback-only port, required administrator password and secret key, no sign-up, telemetry or automatic plugin downloads, and backup and restore scripts.
+status: active
+editorial_status: experimental
+links:
+  website: https://grafana.com/oss/grafana/
+  source: https://github.com/grafana/grafana
+  documentation: https://grafana.com/docs/grafana/v13.4.1/
+  issues: https://github.com/grafana/grafana/issues
+classification:
+  categories:
+  - Monitoring
+  tags:
+  - dashboards
+  - monitoring
+  - metrics
+  - observability
+  - prometheus
+  implementation_languages:
+  - Go
+  - TypeScript
+  alternatives_to:
+  - Datadog
+license:
+  spdx: AGPL-3.0-only
+  kind: open_source
+  restrictions: []
+  notes: Grafana is AGPL-3.0-only; this recipe is MIT licensed. The free Grafana OSS build has no paid tier, while Grafana Enterprise and Grafana Cloud are separate commercial offerings with extra features such as SAML, team sync, reporting and enterprise data source plugins; none are configured here. See assets/NOTICE for the logo source and copyright.
+localization:
+  ui_languages:
+  - en
+  docs_languages:
+  - en
+clients:
+  web: true
+  android: false
+  ios: false
+  desktop: false
+auth:
+  oidc: native
+  saml: paid
+  two_factor: none
+  proxy_header: true
+requirements:
+  architectures:
+  - amd64
+  - arm64
+  - armv7
+  min_cpu_cores: 1
+  min_ram_mb: 512
+  recommended_ram_mb: 1024
+  min_disk_gb: 5
+  gpu:
+    required: false
+    supported: false
+  database: sqlite
+  dependencies: []
+operations:
+  install_difficulty: 2
+  installation_levels:
+    home: supported
+    vps: supported
+    reliable: unsupported
+  maintenance_difficulty: 2
+  backup_supported: true
+  restore_tested: true
+  healthcheck: true
+  reverse_proxy_required: false
+  update_complexity: in_place
+recipe:
+  id: grafana-compose
+  version: 1
+  compose_file: compose.yaml
+  env_example: .env.example
+  installation: installation.md
+  troubleshooting: troubleshooting.md
+  supported_docker_compose: '>=2.24.0'
+  application_version: 13.4.1
+  images:
+  - name: grafana/grafana
+    tag_source: env
+  - name: alpine
+    tag_source: pinned
+  tested_at: '2026-12-23'
+  tested_architectures:
+    amd64: passed
+    arm64: not_tested
+    armv7: not_tested
+  smoke_test: full
+  check_history:
+  - tested_at: '2026-12-23'
+    application_version: 13.4.1
+    recipe_version: 1
+    tested_architectures:
+      amd64: passed
+      arm64: not_tested
+      armv7: not_tested
+    smoke_test: full
+    restore_tested: true
+  license: MIT
+  smoke_test_limitations:
+  - Health, the initial administrator created from the environment, a refused wrong password, dashboard creation and retrieval through the HTTP API, backup archive permissions, volume removal and restore passed on amd64; arm64 and armv7 were not tested.
+  - OIDC, authentication-proxy login, SAML, HTTPS reverse proxies, external data sources and plugins, alert notifications and image vulnerability scanning were not exercised.
+security:
+  public_exposure: supported
+  default_bind: localhost
+  privileged: false
+  host_network: false
+  docker_socket: false
+  known_risks:
+  - GRAFANA_ADMIN_PASSWORD and GRAFANA_SECRET_KEY in .env are visible to anyone who can read the file or run docker inspect. They are applied only when the database is first created; later edits to .env do not change the stored administrator password, and changing the secret key makes stored data source secrets unreadable. Reset the password with the Grafana CLI and keep .env private.
+  - GRAFANA_PUBLIC_URL sets root_url. Behind an HTTPS proxy that rewrites Host, a mismatch breaks login, OAuth redirects and links; set it to the exact address people open in the browser.
+  - The SQLite database, dashboards, users, API keys and backups are not encrypted as a whole; data source secrets are encrypted with GRAFANA_SECRET_KEY. Backups include .env and application data; encrypt them off-server and restrict access.
+  - By default Grafana contacts stats.grafana.org with usage counters, checks grafana.com for versions and plugin updates and shows a news feed; this recipe disables those requests. Browsing or installing plugins downloads code from grafana.com, and plugins run with the server's privileges. Configured data sources make Grafana query internal networks.
+  - OIDC (generic OAuth), authentication-proxy login, SAML and LDAP exist upstream but are not configured here; SAML is Enterprise-only and there is no built-in two-factor authentication. Proxy header login is only safe behind a reverse proxy that strips that header from client requests. SMTP for email alerts is not configured.
+  assessment:
+    status: warnings
+    assessed_at: '2026-12-23'
+upstream:
+  release_source: github
+  repository: grafana/grafana
+  last_release_at: '2026-12-22'
+  last_checked_at: '2026-12-23T02:20:03Z'
+  stars: 78694
+  stars_checked_at: '2026-12-23T02:20:03Z'
+  releases_last_year: 110
+  releases_checked_at: '2026-12-23T02:20:03Z'
+update_tracking:
+  releases:
+    status: current
+    checked_at: '2026-12-23T02:20:03Z'
+    latest_version: '13.4.1'
+    latest_tag: 'v13.4.1'
+  critical_vulnerabilities:
+    status: unknown
+    checked_at: null
+    critical_count: null
+    scanner: null
+    ids: []
+  breaking_updates:
+    status: unknown
+    checked_at: null
+  compose_changes:
+    status: not_tracked
+    checked_at: null
+  outdated_images:
+    status: unknown
+    checked_at: null
+    images: []
+update_policy:
+  images:
+  - image: grafana/grafana
+    provider: docker_hub
+    repository: grafana/grafana
+  compose: null
+content:
+  description: description.md
+  logo: assets/logo.svg
+  screenshots:
+  - file: assets/overview.webp
+    alt: Grafana host monitoring dashboard in dark mode with uptime, CPU, memory and disk stats and CPU, memory, network and load charts
+  updated_at: '2026-12-23'

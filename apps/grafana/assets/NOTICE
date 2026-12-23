@@ -1,0 +1,3 @@
+Grafana logo is a trademark of Grafana Labs; shown only to identify the application, no endorsement is implied.
+Drawn by Fossary after the official mark public/img/grafana_icon.svg at tag v13.4.1 (https://github.com/grafana/grafana/blob/v13.4.1/public/img/grafana_icon.svg), using the square 512-unit path from selfh.st icons svg/grafana.svg at commit 913c84ccbdd893d25c39c4c43eeb6a21d7f71a26 (https://github.com/selfhst/icons, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/).
+Changes: kept the official orange-to-yellow gradient, removed the tool-specific data attribute and normalised the viewBox to 512 by 512.

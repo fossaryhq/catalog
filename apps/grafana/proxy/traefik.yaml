@@ -1,0 +1,14 @@
+http:
+  routers:
+    grafana:
+      rule: Host(`grafana.example.com`)
+      entryPoints:
+        - websecure
+      service: grafana
+      tls:
+        certResolver: letsencrypt
+  services:
+    grafana:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:3000
