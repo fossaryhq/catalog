@@ -124,10 +124,10 @@ upstream:
   releases_checked_at: '2026-12-18T13:28:07Z'
 update_tracking:
   releases:
-    status: current
-    checked_at: '2026-12-18T13:28:07Z'
-    latest_version: 0.71.4
-    latest_tag: "0.71.4"
+    status: update_available
+    checked_at: "2026-12-24T11:37:09.763Z"
+    latest_version: "0.71.5"
+    latest_tag: "0.71.5"
   critical_vulnerabilities:
     status: unknown
     checked_at: null
