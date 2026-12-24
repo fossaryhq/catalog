@@ -166,9 +166,9 @@ upstream:
 update_tracking:
   releases:
     status: update_available
-    checked_at: "2026-11-16T12:50:46.035Z"
-    latest_version: "v2.17.0"
-    latest_tag: "v2.17.0"
+    checked_at: "2026-12-24T11:37:09.763Z"
+    latest_version: "v2.18.0"
+    latest_tag: "v2.18.0"
   critical_vulnerabilities:
     status: findings
     checked_at: "2026-10-09T13:58:51Z"
