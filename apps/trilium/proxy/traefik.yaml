@@ -1,0 +1,14 @@
+http:
+  routers:
+    trilium:
+      rule: Host(`trilium.example.com`)
+      entryPoints:
+        - websecure
+      service: trilium
+      tls:
+        certResolver: letsencrypt
+  services:
+    trilium:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:8080
