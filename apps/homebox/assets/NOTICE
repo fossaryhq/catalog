@@ -1,0 +1,3 @@
+Homebox logo belongs to the Homebox project; shown only to identify the application, no endorsement is implied.
+Source: frontend/public/favicon.svg at tag v0.27.1 (https://github.com/sysadminsmedia/homebox/blob/v0.27.1/frontend/public/favicon.svg), distributed with Homebox under AGPL-3.0.
+Changes: square viewBox, removed the xml:space attribute.
