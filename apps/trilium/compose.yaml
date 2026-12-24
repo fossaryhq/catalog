@@ -1,0 +1,21 @@
+name: trilium
+
+services:
+  trilium:
+    image: docker.io/triliumnext/trilium:${TRILIUM_VERSION:-v0.108.1}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${TRILIUM_PORT:-8080}:8080"
+    environment:
+      # Proxies whose X-Forwarded-* headers are trusted. loopback trusts nothing that arrives through the published port.
+      TRILIUM_NETWORK_TRUSTEDREVERSEPROXY: ${TRILIUM_TRUSTED_PROXY:-loopback}
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      - trilium-data:/home/node/trilium-data
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+
+volumes:
+  trilium-data:
+    name: ${TRILIUM_DATA_VOLUME:-trilium-data}

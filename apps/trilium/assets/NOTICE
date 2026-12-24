@@ -1,0 +1,3 @@
+Trilium Notes logo belongs to the TriliumNext project; shown only to identify the application, no endorsement is implied.
+Source: apps/client/src/assets/icon-color.svg at tag v0.108.1 (https://github.com/TriliumNext/Trilium/blob/v0.108.1/apps/client/src/assets/icon-color.svg), distributed with Trilium under AGPL-3.0.
+Changes: removed the XML prolog and title, replaced the style classes with fill attributes.
