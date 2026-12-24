@@ -1,0 +1,211 @@
+schema_version: 6
+publication_status: published
+slug: homebox
+name: Homebox
+tagline: Self-hosted inventory for the things in your home
+summary: Homebox is an inventory and organisation system for a household, with locations,
+  items, labels, photos, receipts, warranties and maintenance logs. This recipe runs the
+  official rootless image with SQLite, a loopback-only port, registration closed after the
+  first account, and backup and restore scripts.
+status: active
+editorial_status: experimental
+links:
+  website: https://homebox.software/
+  source: https://github.com/sysadminsmedia/homebox
+  documentation: https://homebox.software/en/quick-start/
+  issues: https://github.com/sysadminsmedia/homebox/issues
+classification:
+  categories:
+  - Home inventory
+  tags:
+  - inventory
+  - asset-tracking
+  - warranties
+  - qr-labels
+  implementation_languages:
+  - Go
+  - Vue
+  - TypeScript
+  alternatives_to:
+  - Sortly
+license:
+  spdx: AGPL-3.0-only
+  kind: open_source
+  restrictions: []
+  notes: Homebox is AGPL-3.0 licensed and has no paid edition. This recipe is MIT licensed.
+    See assets/NOTICE for the logo source.
+localization:
+  ui_languages:
+  - af
+  - ar
+  - bs
+  - ca
+  - cs
+  - cy
+  - da
+  - de
+  - el
+  - en
+  - es
+  - fi
+  - fr
+  - hi
+  - hr
+  - hu
+  - id
+  - it
+  - ja
+  - ko
+  - lt
+  - nb
+  - nl
+  - pl
+  - pt-BR
+  - pt-PT
+  - ro
+  - ru
+  - sk
+  - sl
+  - sq
+  - sr
+  - sv
+  - th
+  - tr
+  - uk
+  - vi
+  - zh-CN
+  - zh-TW
+  docs_languages:
+  - en
+clients:
+  web: true
+  android: false
+  ios: false
+  desktop: false
+auth:
+  oidc: native
+  saml: none
+  two_factor: none
+  proxy_header: false
+requirements:
+  architectures:
+  - amd64
+  - arm64
+  min_cpu_cores: 1
+  min_ram_mb: 256
+  recommended_ram_mb: 512
+  min_disk_gb: 2
+  gpu:
+    required: false
+    supported: false
+  database: sqlite
+  dependencies: []
+operations:
+  install_difficulty: 2
+  installation_levels:
+    home: supported
+    vps: supported
+    reliable: unsupported
+  maintenance_difficulty: 1
+  backup_supported: true
+  restore_tested: true
+  healthcheck: true
+  reverse_proxy_required: false
+  update_complexity: in_place
+recipe:
+  id: homebox-compose
+  version: 1
+  compose_file: compose.yaml
+  env_example: .env.example
+  installation: installation.md
+  troubleshooting: troubleshooting.md
+  supported_docker_compose: '>=2.24.0'
+  application_version: 0.27.1
+  images:
+  - name: ghcr.io/sysadminsmedia/homebox
+    tag_source: env
+  - name: alpine
+    tag_source: pinned
+  tested_at: '2026-12-24'
+  tested_architectures:
+    amd64: passed
+    arm64: not_tested
+  smoke_test: full
+  check_history:
+  - tested_at: '2026-12-24'
+    application_version: 0.27.1
+    recipe_version: 1
+    tested_architectures:
+      amd64: passed
+      arm64: not_tested
+    smoke_test: full
+    restore_tested: true
+  license: MIT
+  smoke_test_limitations:
+  - Health, first-account registration, closed registration, an item through the API, backup,
+    volume removal and restore passed on amd64; arm64 was not tested.
+  - OpenID Connect, email, API keys, photo and document uploads, label printing and HTTPS
+    reverse proxies were not exercised.
+security:
+  public_exposure: supported
+  default_bind: localhost
+  privileged: false
+  host_network: false
+  docker_socket: false
+  known_risks:
+  - Registration is open in upstream defaults. This recipe closes it; open it only while you
+    create the first account through loopback or an SSH tunnel.
+  - The data volume holds accounts and an inventory with values, serial numbers, receipts and
+    photos of your home, unencrypted. Encrypt backups and keep them off the server.
+  - HOMEBOX_API_KEY_PEPPER is a secret. Changing it invalidates every API key already issued.
+  - There is no built-in two-factor authentication for password logins; use OpenID Connect or
+    keep the service off the public internet if you need a second factor.
+  assessment:
+    status: warnings
+    assessed_at: '2026-12-24'
+upstream:
+  release_source: github
+  repository: sysadminsmedia/homebox
+  last_release_at: '2026-10-23'
+  last_checked_at: '2026-12-24T18:50:00Z'
+  stars: 8205
+  stars_checked_at: '2026-12-24T18:50:00Z'
+  releases_last_year: 15
+  releases_checked_at: '2026-12-24T18:50:00Z'
+update_tracking:
+  releases:
+    status: current
+    checked_at: '2026-12-24T18:50:00Z'
+    latest_version: 0.27.1
+    latest_tag: "v0.27.1"
+  critical_vulnerabilities:
+    status: unknown
+    checked_at: null
+    critical_count: null
+    scanner: null
+    ids: []
+  breaking_updates:
+    status: unknown
+    checked_at: null
+  compose_changes:
+    status: not_tracked
+    checked_at: null
+  outdated_images:
+    status: unknown
+    checked_at: null
+    images: []
+update_policy:
+  images:
+  - image: ghcr.io/sysadminsmedia/homebox
+    provider: ghcr
+    repository: sysadminsmedia/homebox
+  compose: null
+content:
+  description: description.md
+  logo: assets/logo.svg
+  screenshots:
+  - file: assets/inventory.webp
+    alt: The home screen with inventory statistics and recently added items
+  - file: assets/item.webp
+    alt: One item with its location, purchase and warranty details
+  updated_at: '2026-12-24'

@@ -1,0 +1,25 @@
+name: homebox
+
+services:
+  homebox:
+    image: ghcr.io/sysadminsmedia/homebox:${HOMEBOX_VERSION:-0.27.1}-rootless
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${HOMEBOX_PORT:-7745}:7745"
+    environment:
+      HBOX_AUTH_API_KEY_PEPPER: ${HOMEBOX_API_KEY_PEPPER:?Set HOMEBOX_API_KEY_PEPPER}
+      HBOX_OPTIONS_ALLOW_REGISTRATION: ${HOMEBOX_ALLOW_REGISTRATION:-false}
+      HBOX_OPTIONS_GITHUB_RELEASE_CHECK: "false"
+      HBOX_OPTIONS_TRUST_PROXY: ${HOMEBOX_TRUST_PROXY:-false}
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      - homebox-data:/data
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+
+volumes:
+  homebox-data:
+    name: ${HOMEBOX_DATA_VOLUME:-homebox-data}

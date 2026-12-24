@@ -1,0 +1,14 @@
+http:
+  routers:
+    homebox:
+      rule: Host(`homebox.example.com`)
+      entryPoints:
+        - websecure
+      service: homebox
+      tls:
+        certResolver: letsencrypt
+  services:
+    homebox:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:7745
