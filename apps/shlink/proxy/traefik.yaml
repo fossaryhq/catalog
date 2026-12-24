@@ -1,0 +1,25 @@
+http:
+  routers:
+    shlink:
+      rule: Host(`s.example.com`)
+      entryPoints:
+        - websecure
+      service: shlink
+      tls:
+        certResolver: letsencrypt
+    shlink-web:
+      rule: Host(`shlink-admin.example.com`)
+      entryPoints:
+        - websecure
+      service: shlink-web
+      tls:
+        certResolver: letsencrypt
+  services:
+    shlink:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:8080
+    shlink-web:
+      loadBalancer:
+        servers:
+          - url: http://127.0.0.1:8081

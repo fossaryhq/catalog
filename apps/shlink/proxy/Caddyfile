@@ -1,0 +1,8 @@
+s.example.com {
+  reverse_proxy 127.0.0.1:8080
+}
+
+# The web client. Keep it behind your VPN or an authenticating proxy.
+shlink-admin.example.com {
+  reverse_proxy 127.0.0.1:8081
+}

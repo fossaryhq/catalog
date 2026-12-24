@@ -1,0 +1,177 @@
+schema_version: 6
+publication_status: published
+slug: shlink
+name: Shlink
+tagline: Short links on your own domain, with visit statistics
+summary: Shlink is a URL shortener that serves short links on your own domain, counts visits
+  and manages them through a REST API, a command line and a separate web client. This recipe
+  runs the server, the web client and PostgreSQL on loopback-only ports and adds backup and
+  restore scripts for the database.
+status: active
+editorial_status: experimental
+links:
+  website: https://shlink.io/
+  source: https://github.com/shlinkio/shlink
+  documentation: https://shlink.io/documentation/
+  issues: https://github.com/shlinkio/shlink/issues
+classification:
+  categories:
+  - Link shortening
+  tags:
+  - url-shortener
+  - links
+  - analytics
+  - api
+  implementation_languages:
+  - PHP
+  - TypeScript
+  alternatives_to:
+  - Bitly
+license:
+  spdx: MIT
+  kind: open_source
+  restrictions: []
+  notes: Shlink and its web client are MIT licensed and have no paid edition. This recipe is
+    MIT licensed. See assets/NOTICE for the logo source.
+localization:
+  ui_languages:
+  - en
+  docs_languages:
+  - en
+clients:
+  web: true
+  android: false
+  ios: false
+  desktop: false
+auth:
+  oidc: none
+  saml: none
+  two_factor: none
+  proxy_header: false
+requirements:
+  architectures:
+  - amd64
+  - arm64
+  min_cpu_cores: 1
+  min_ram_mb: 512
+  recommended_ram_mb: 1024
+  min_disk_gb: 2
+  gpu:
+    required: false
+    supported: false
+  database: postgresql
+  dependencies:
+  - PostgreSQL 18
+operations:
+  install_difficulty: 2
+  installation_levels:
+    home: supported
+    vps: supported
+    reliable: unsupported
+  maintenance_difficulty: 2
+  backup_supported: true
+  restore_tested: true
+  healthcheck: true
+  reverse_proxy_required: false
+  update_complexity: in_place
+recipe:
+  id: shlink-compose
+  version: 1
+  compose_file: compose.yaml
+  env_example: .env.example
+  installation: installation.md
+  troubleshooting: troubleshooting.md
+  supported_docker_compose: '>=2.24.0'
+  application_version: 5.2.1
+  images:
+  - name: docker.io/shlinkio/shlink
+    tag_source: env
+  - name: docker.io/shlinkio/shlink-web-client
+    tag_source: env
+  - name: postgres
+    tag_source: pinned
+  tested_at: '2026-12-24'
+  tested_architectures:
+    amd64: passed
+    arm64: not_tested
+  smoke_test: full
+  check_history:
+  - tested_at: '2026-12-24'
+    application_version: 5.2.1
+    recipe_version: 1
+    tested_architectures:
+      amd64: passed
+      arm64: not_tested
+    smoke_test: full
+    restore_tested: true
+  license: MIT
+  smoke_test_limitations:
+  - Health, a short link created through the API, its redirect, rejection of a request without
+    a key, the web client page, backup, volume removal and restore passed on amd64; arm64 was
+    not tested.
+  - Visit geolocation, QR codes, several domains, RabbitMQ, Redis, Mercure and HTTPS reverse
+    proxies were not exercised.
+security:
+  public_exposure: supported
+  default_bind: localhost
+  privileged: false
+  host_network: false
+  docker_socket: false
+  known_risks:
+  - Short links are public by design. Anyone who learns or guesses a short code is redirected
+    to its destination, so do not use it to hide private addresses.
+  - The REST API is served on the same port as the redirects. Whoever holds an API key can
+    create, change and delete links, so keep the key out of shared pages and scripts.
+  - The web client has no login of its own and keeps the server address and API key in the
+    browser. Do not publish it without a VPN or an authenticating proxy.
+  - The database records visits with their time, referrer and browser. The recipe stores
+    visitor addresses with the last part removed.
+  assessment:
+    status: warnings
+    assessed_at: '2026-12-24'
+upstream:
+  release_source: github
+  repository: shlinkio/shlink
+  last_release_at: '2026-12-19'
+  last_checked_at: '2026-12-24T20:30:00Z'
+  stars: 5497
+  stars_checked_at: '2026-12-24T20:30:00Z'
+  releases_last_year: 15
+  releases_checked_at: '2026-12-24T20:30:00Z'
+update_tracking:
+  releases:
+    status: current
+    checked_at: '2026-12-24T20:30:00Z'
+    latest_version: 5.2.1
+    latest_tag: "v5.2.1"
+  critical_vulnerabilities:
+    status: unknown
+    checked_at: null
+    critical_count: null
+    scanner: null
+    ids: []
+  breaking_updates:
+    status: unknown
+    checked_at: null
+  compose_changes:
+    status: not_tracked
+    checked_at: null
+  outdated_images:
+    status: unknown
+    checked_at: null
+    images: []
+update_policy:
+  images:
+  - image: docker.io/shlinkio/shlink
+    provider: docker_hub
+    repository: shlinkio/shlink
+  compose: null
+content:
+  description: description.md
+  logo: assets/logo.svg
+  screenshots:
+  - file: assets/links.webp
+    alt: The list of short links with their tags and visit counts
+  - file: assets/visits.webp
+    alt: Visit statistics of one short link
+  updated_at: '2026-12-24'
