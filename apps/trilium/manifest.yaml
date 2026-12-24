@@ -1,0 +1,194 @@
+schema_version: 6
+publication_status: published
+slug: trilium
+name: Trilium Notes
+tagline: Hierarchical personal knowledge base you host yourself
+summary: Trilium Notes is a note-taking application that keeps a large personal knowledge
+  base in a tree, with rich text, code, diagrams, relation maps, attachments, search and sync
+  with its desktop app. This recipe runs the official image with a loopback-only port and
+  adds backup and restore scripts for the whole data directory.
+status: active
+editorial_status: experimental
+links:
+  website: https://triliumnotes.org/
+  source: https://github.com/TriliumNext/Trilium
+  documentation: https://docs.triliumnotes.org/
+  issues: https://github.com/TriliumNext/Trilium/issues
+classification:
+  categories:
+  - Knowledge management
+  tags:
+  - notes
+  - knowledge-base
+  - wiki
+  - sync
+  implementation_languages:
+  - TypeScript
+  alternatives_to:
+  - Evernote
+  - Notion
+license:
+  spdx: AGPL-3.0-only
+  kind: open_source
+  restrictions: []
+  notes: Trilium Notes is AGPL-3.0 licensed and has no paid edition. This recipe is MIT
+    licensed. See assets/NOTICE for the logo source.
+localization:
+  ui_languages:
+  - cs
+  - da
+  - de
+  - en
+  - en-GB
+  - es
+  - fr
+  - ga
+  - hi
+  - id
+  - it
+  - ja
+  - ko
+  - pl
+  - pt
+  - pt-BR
+  - ro
+  - ru
+  - tr
+  - uk
+  - vi
+  - zh-CN
+  - zh-TW
+  docs_languages:
+  - en
+clients:
+  web: true
+  android: false
+  ios: false
+  desktop: true
+auth:
+  oidc: native
+  saml: none
+  two_factor: native
+  proxy_header: false
+requirements:
+  architectures:
+  - amd64
+  - arm64
+  min_cpu_cores: 1
+  min_ram_mb: 512
+  recommended_ram_mb: 1024
+  min_disk_gb: 2
+  gpu:
+    required: false
+    supported: false
+  database: sqlite
+  dependencies: []
+operations:
+  install_difficulty: 1
+  installation_levels:
+    home: supported
+    vps: supported
+    reliable: unsupported
+  maintenance_difficulty: 2
+  backup_supported: true
+  restore_tested: true
+  healthcheck: true
+  reverse_proxy_required: false
+  update_complexity: in_place
+recipe:
+  id: trilium-compose
+  version: 1
+  compose_file: compose.yaml
+  env_example: .env.example
+  installation: installation.md
+  troubleshooting: troubleshooting.md
+  supported_docker_compose: '>=2.24.0'
+  application_version: v0.108.1
+  images:
+  - name: docker.io/triliumnext/trilium
+    tag_source: env
+  - name: alpine
+    tag_source: pinned
+  tested_at: '2026-12-24'
+  tested_architectures:
+    amd64: passed
+    arm64: not_tested
+  smoke_test: full
+  check_history:
+  - tested_at: '2026-12-24'
+    application_version: v0.108.1
+    recipe_version: 1
+    tested_architectures:
+      amd64: passed
+      arm64: not_tested
+    smoke_test: full
+    restore_tested: true
+  license: MIT
+  smoke_test_limitations:
+  - Health, database creation, password setup, a note through the API, backup, volume removal
+    and restore passed on amd64; arm64 was not tested.
+  - Desktop sync, OpenID Connect, two-factor login, protected notes, sharing and HTTPS reverse
+    proxies were not exercised.
+security:
+  public_exposure: supported
+  default_bind: localhost
+  privileged: false
+  host_network: false
+  docker_socket: false
+  known_risks:
+  - Whoever opens a new instance first creates the knowledge base and its password. Finish
+    the setup through loopback or an SSH tunnel before adding a reverse proxy.
+  - Notes are stored in an SQLite database on the server. Only notes you mark as protected are
+    encrypted; everything else, and every backup, is readable by whoever can read the volume.
+  - The application has one account with access to everything. It is not a multi-user wiki.
+  - Upstream ships backend scripting and a SQL console switched off. Enabling them lets note
+    content run code on the server.
+  assessment:
+    status: warnings
+    assessed_at: '2026-12-24'
+upstream:
+  release_source: github
+  repository: TriliumNext/Trilium
+  last_release_at: '2026-12-11'
+  last_checked_at: '2026-12-24T18:45:00Z'
+  stars: 39653
+  stars_checked_at: '2026-12-24T18:45:00Z'
+  releases_last_year: 17
+  releases_checked_at: '2026-12-24T18:45:00Z'
+update_tracking:
+  releases:
+    status: current
+    checked_at: '2026-12-24T18:45:00Z'
+    latest_version: v0.108.1
+    latest_tag: "v0.108.1"
+  critical_vulnerabilities:
+    status: unknown
+    checked_at: null
+    critical_count: null
+    scanner: null
+    ids: []
+  breaking_updates:
+    status: unknown
+    checked_at: null
+  compose_changes:
+    status: not_tracked
+    checked_at: null
+  outdated_images:
+    status: unknown
+    checked_at: null
+    images: []
+update_policy:
+  images:
+  - image: docker.io/triliumnext/trilium
+    provider: docker_hub
+    repository: triliumnext/trilium
+  compose: null
+content:
+  description: description.md
+  logo: assets/logo.svg
+  screenshots:
+  - file: assets/note.webp
+    alt: A note open next to the tree of notes
+  - file: assets/diagram.webp
+    alt: A drawing on a canvas note inside the knowledge base
+  updated_at: '2026-12-24'
