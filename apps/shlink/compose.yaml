@@ -1,0 +1,70 @@
+name: shlink
+
+services:
+  shlink:
+    image: docker.io/shlinkio/shlink:${SHLINK_VERSION:-5.2.1}
+    restart: unless-stopped
+    depends_on:
+      database:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${SHLINK_PORT:-8080}:8080"
+    environment:
+      DEFAULT_DOMAIN: ${SHLINK_DEFAULT_DOMAIN:-localhost:8080}
+      IS_HTTPS_ENABLED: ${SHLINK_HTTPS:-false}
+      INITIAL_API_KEY: ${SHLINK_API_KEY:?Set SHLINK_API_KEY}
+      DB_DRIVER: postgres
+      DB_HOST: database
+      DB_NAME: shlink
+      DB_USER: shlink
+      DB_PASSWORD: ${SHLINK_DB_PASSWORD:?Set SHLINK_DB_PASSWORD}
+      # Visitor addresses are stored with the last part removed.
+      ANONYMIZE_REMOTE_ADDR: "true"
+      # Empty: visits are counted without a location database download.
+      GEOLITE_LICENSE_KEY: ${SHLINK_GEOLITE_LICENSE_KEY:-}
+      TZ: ${TZ:-Etc/UTC}
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://127.0.0.1:8080/rest/health || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 10
+      start_period: 60s
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 30s
+
+  web:
+    image: docker.io/shlinkio/shlink-web-client:${SHLINK_WEB_CLIENT_VERSION:-4.9.1}
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${SHLINK_WEB_PORT:-8081}:8080"
+    healthcheck:
+      test: ["CMD-SHELL", "wget --quiet --tries=1 --spider http://127.0.0.1:8080/ || exit 1"]
+      interval: 30s
+      timeout: 5s
+      retries: 5
+    security_opt:
+      - no-new-privileges:true
+
+  database:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: shlink
+      POSTGRES_USER: shlink
+      POSTGRES_PASSWORD: ${SHLINK_DB_PASSWORD:?Set SHLINK_DB_PASSWORD}
+      TZ: ${TZ:-Etc/UTC}
+    volumes:
+      - shlink-database:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U shlink -d shlink"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    security_opt:
+      - no-new-privileges:true
+    stop_grace_period: 60s
+
+volumes:
+  shlink-database:
+    name: ${SHLINK_DB_VOLUME:-shlink-database}
