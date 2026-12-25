@@ -107,6 +107,27 @@ in `compose.yaml`; replace `16.0.7-rootless` with a reviewed exact version and
 run `docker compose pull && docker compose up -d --wait`. A new major series
 requires manual review and `forgejo doctor check --all`.
 
+#### From 16.0.7 to 17.0.5
+
+Take a backup, change the image tag in `compose.yaml` to `17.0.5-rootless`, and
+start as above. Then run "Rebuild issue indexer" in the site administration
+panel, as the
+[17.0.5 release notes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md)
+require, and read the
+[17.0.0 breaking changes](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.0.md)
+if you added your own settings. Checked on amd64 on 25 December 2026: a 16.0.7
+installation with a user and a private repository was started as 17.0.5 on the
+same volumes; sign-in, reading the repository, and `git push` worked.
+
+`doctor check --all` exits with an error while `/var/lib/gitea/git/repositories`
+or `/var/lib/gitea/data/log` does not exist yet. On a new installation create
+them first:
+
+```bash
+docker compose exec forgejo mkdir -p /var/lib/gitea/git/repositories /var/lib/gitea/data/log
+docker compose exec forgejo forgejo doctor check --all
+```
+
 ### Rollback
 
 <!-- coverage:rollback -->

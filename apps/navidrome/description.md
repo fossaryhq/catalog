@@ -29,6 +29,13 @@ Navidrome data volume: playlists and listening history live in that volume.
 
 To bring over your playlists, follow the [Yandex Music to Navidrome migration guide](/guides/yandex-music-to-navidrome).
 
+### A security release is newer than this recipe
+
+The recipe pins Navidrome 0.65.0. [0.66.0](https://github.com/navidrome/navidrome/releases/tag/v0.66.0), published on 22 December 2026,
+fixes nine reported vulnerabilities, two of them rated High: unauthenticated
+requests can exhaust the server's memory. Update before you expose the server to
+the internet.
+
 <!-- coverage:security-assessment -->
 
 ### Security assessment

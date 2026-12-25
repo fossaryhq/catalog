@@ -15,6 +15,14 @@ a second machine. This Compose recipe excludes Actions runners. Plan and test
 your own restore before migrating repositories: restore is not verified for
 the current recipe.
 
+### Forgejo 16 is no longer supported
+
+The recipe pins Forgejo 16.0.7. The
+[release schedule](https://forgejo.org/releases/) no longer lists the 16 series:
+the security releases of 17 and 23 December 2026 came out for 17.0 and 15.0
+only. Plan the move to 17.0.5 before you expose the server. 17.0 is supported
+until 28 January 2027. The recipe itself does not cover 17 yet.
+
 <!-- coverage:security-assessment -->
 
 ### Security and exposure

@@ -27,6 +27,25 @@ Check the server's CPU and memory requirements before enabling machine learning.
 Plan backups for both the photo files and PostgreSQL: the database holds
 accounts, albums, and library metadata.
 
+### Check the version before you upload photos
+
+The recipe pins Immich 3.3.5. As of 25 December 2026, upstream has fixed security
+problems that this version still has:
+
+- [3.4.0](https://github.com/immich-app/immich/releases/tag/v3.4.0) closes several
+  [advisories](https://github.com/immich-app/immich/security/advisories) that affect 3.3.6 and earlier,
+  including a high-severity account takeover through the OAuth sign-in flow.
+- [3.4.3](https://github.com/immich-app/immich/releases/tag/v3.4.3) fixes a critical flaw that allows remote
+  code execution through uploaded files.
+
+Set `IMMICH_VERSION=v3.4.3` in `.env` before you start, or update an existing
+installation. On 25 December 2026 the recipe's smoke test, including backup and
+restore, passed with 3.4.3 on amd64 without other changes; arm64 was not tested.
+
+Immich 4 is a separate major upgrade with
+[breaking changes](https://immich.app/blog/v4-migration): for example, version 2
+phone apps do not work with a version 4 server. The recipe does not cover it yet.
+
 <!-- coverage:security-assessment -->
 
 ### Security assessment
