@@ -189,6 +189,21 @@ behaves differently in four places:
 - Movement numbers and counts are read from tags only after a full scan of the
   existing files.
 
+#### From 0.65.0 to 0.66.0
+
+Set `NAVIDROME_VERSION=0.66.0` in `.env` and run the commands above;
+`compose.yaml` does not change. The first start converts every date in the
+database, and older versions cannot read the result, so take the backup first.
+Then run a full scan:
+`docker compose exec navidrome /app/navidrome scan --full --datafolder /data`.
+The [release notes](https://github.com/navidrome/navidrome/releases/tag/v0.66.0)
+list the other behaviour changes, including ratings lost on some artists with
+broken characters in their names.
+
+Checked on amd64 on 25 December 2026: a 0.65.0 server with an administrator and
+one tagged track was started as 0.66.0 on the same volume; sign-in and the track
+survived, including after a full scan. A large library was not tested.
+
 ### Rollback
 
 <!-- coverage:rollback -->

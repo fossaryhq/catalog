@@ -170,6 +170,14 @@ docker compose logs --tail=100 immich-server
 Upgrade one version at a time and do not skip major releases: database migrations
 assume an upgrade from the previous version.
 
+#### From 3.3.5 to 3.4.3
+
+Run `./backup.sh`, set `IMMICH_VERSION=v3.4.3` in `.env`, then run the commands
+above. `compose.yaml` does not change. Checked on amd64 on 25 December 2026: a
+3.3.5 installation with an administrator and one uploaded photo was started as
+3.4.3 on the same volumes; sign-in worked and the original file came back byte
+for byte. Large libraries and the phone apps were not covered.
+
 ### Rollback
 
 <!-- coverage:rollback -->

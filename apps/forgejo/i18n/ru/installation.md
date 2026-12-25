@@ -109,6 +109,27 @@ curl --fail http://127.0.0.1:3000/api/healthz
 выполните `docker compose pull && docker compose up -d --wait`. При переходе на
 новую major-ветку нужны ручная проверка требований и `forgejo doctor check --all`.
 
+#### С 16.0.7 на 17.0.5
+
+Сделайте резервную копию, смените тег образа в `compose.yaml` на
+`17.0.5-rootless` и запустите сервис, как выше. Затем выполните задачу «Rebuild
+issue indexer» в панели администрирования, как требуют
+[release notes 17.0.5](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.5.md),
+а если добавляли свои настройки, прочитайте
+[breaking changes 17.0.0](https://codeberg.org/forgejo/forgejo/src/branch/forgejo/release-notes-published/17.0.0.md).
+Проверено на amd64 25 декабря 2026 года: установку 16.0.7 с пользователем и
+приватным репозиторием запустили как 17.0.5 на тех же volumes; вход, чтение
+репозитория и `git push` работали.
+
+`doctor check --all` завершается ошибкой, пока не существует
+`/var/lib/gitea/git/repositories` или `/var/lib/gitea/data/log`. На новой
+установке сначала создайте их:
+
+```bash
+docker compose exec forgejo mkdir -p /var/lib/gitea/git/repositories /var/lib/gitea/data/log
+docker compose exec forgejo forgejo doctor check --all
+```
+
 ### Откат
 
 <!-- coverage:rollback -->
