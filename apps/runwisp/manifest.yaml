@@ -140,10 +140,10 @@ upstream:
 
 update_tracking:
   releases:
-    status: current
-    checked_at: "2026-12-19T08:03:58Z"
-    latest_version: "1.14.0"
-    latest_tag: "v1.14.0"
+    status: update_available
+    checked_at: "2026-12-26T11:01:24.196Z"
+    latest_version: "1.15.0"
+    latest_tag: "v1.15.0"
   critical_vulnerabilities:
     status: no_findings
     checked_at: "2026-12-17T15:44:33Z"
